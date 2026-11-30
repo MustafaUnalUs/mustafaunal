@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "47"
+ASSET_V = "48"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -250,6 +250,11 @@ def build_home():
   <ol class="shelf is-series">{series}</ol>
   <h3 class="row-title">Editörlüğünü yaptığım kitaplar <span>Başka yazarların eserleri</span></h3>
   <ul class="shelf">{others}</ul>
+  <h3 class="row-title">Hazırlanıyor <span>Derlediğim fotoğraf kitabı</span></h3>
+  <div class="hz-kitap"><a class="hz-kapak" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></a>
+    <div><p class="hz-ust">Fotoğraf kitabı · Hazırlanıyor</p><h4>Eski Denizli: Denizli’nin Ortak Hafızası</h4>
+    <p>Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler. Ücretsiz dağıtılacak; satılmayacak.</p>
+    <p class="hero-actions"><a class="btn" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener">Kitap hakkında</a><a class="btn btn-line" href="https://eskidenizli.com/" rel="noopener">eskidenizli.com</a></p></div></div>
   <h3 class="row-title" id="yazilar">Yazı defteri <span>Kitap dışındaki kısa yazılar</span></h3>
   <ul class="yz-list yz-ana">{"".join(f'<li><a href="/yazilar/{y["slug"]}/"><span class="yz-t">{E(y["date"])}</span><b>{E(y["title"])}</b><span>{E(y["ozet"])}</span></a></li>' for y in YAZILAR[:3])}</ul>
   <p class="more-link"><a href="/yazilar/">Bütün yazılar</a></p>

@@ -789,3 +789,12 @@ body.has-gecis { padding-bottom: 4.5rem; }
 .devam-ana { margin: 0 0 1rem; }
 .devam-yer-mu { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 1.4rem var(--gutter) 0; }
 @media print { .reader, .yazi { border: 0 !important; border-radius: 0 !important; outline: 0 !important; } .chap-num { color: #000 !important; } }
+/* hazırlanan kitap: Eski Denizli */
+.hz-kitap { display: grid; gap: 1.2rem 2.5rem; align-items: center; margin: 1rem 0 2rem; }
+@media (min-width: 760px) { .hz-kitap { grid-template-columns: 220px 1fr; } }
+.hz-kapak { display: block; max-width: 220px; transform: rotate(-2deg); transition: transform .2s; }
+.hz-kapak:hover { transform: rotate(0); }
+.hz-kapak img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+.hz-ust { margin: 0 0 .3rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.hz-kitap h4 { margin: 0 0 .6rem; font-size: 1.5rem; line-height: 1.2; }
+@media (max-width: 759px) { .hz-kapak { max-width: 170px; margin: 0 auto; } }
