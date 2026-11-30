@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "48"
+ASSET_V = "49"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -251,7 +251,7 @@ def build_home():
   <h3 class="row-title">Editörlüğünü yaptığım kitaplar <span>Başka yazarların eserleri</span></h3>
   <ul class="shelf">{others}</ul>
   <h3 class="row-title">Hazırlanıyor <span>Derlediğim fotoğraf kitabı</span></h3>
-  <div class="hz-kitap"><a class="hz-kapak" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></a>
+  <div class="hz-kitap"><figure class="bk-covers hz-kutu"><button type="button" class="zoom hz-kapak" data-full="/img/kitap-eski-denizli-buyuk.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · ön kapak" aria-label="Ön kapağı büyütün"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></button><button type="button" class="zoom hz-arka" data-full="/img/kitap-eski-denizli-arka.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak"><span>Arka kapak</span></button></figure>
     <div><p class="hz-ust">Fotoğraf kitabı · Hazırlanıyor</p><h4>Eski Denizli: Denizli’nin Ortak Hafızası</h4>
     <p>Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler. Ücretsiz dağıtılacak; satılmayacak.</p>
     <p class="hero-actions"><a class="btn" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener">Kitap hakkında</a><a class="btn btn-line" href="https://eskidenizli.com/" rel="noopener">eskidenizli.com</a></p></div></div>
