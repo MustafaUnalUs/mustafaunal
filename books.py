@@ -220,7 +220,7 @@ def build_pdf(b, layout):
             f'<button type="button" data-zoom="-0.2" aria-label="Küçült">A−</button><button type="button" data-zoom="0.2" aria-label="Büyüt">A+</button>'
             f'<button type="button" data-start>Başa dön</button><a href="{b["pdf"]}" download>İndir</a></div>'
             f'<div class="po-pages"></div></div>'
-            f'<script src="/assets/pdfjs/pdf.min.js"></script><script src="/assets/pdfoku.js"></script>')
+            f'<script src="/assets/pdfjs/pdf.min.js"></script><script src="/assets/pdfoku.js?v=2"></script>')
     return layout(b["base"] + "pdf/", f"{b['title']} · PDF · Mustafa Ünal", body, desc=f"{b['title']} — PDF olarak oku", cls="page-pdf")
 
 
