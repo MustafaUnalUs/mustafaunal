@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "51"
+ASSET_V = "52"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -244,7 +244,7 @@ def build_home():
     body = f"""
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-roles"><span>Hafıza derleyicisi</span><span>Doğa fotoğrafçısı</span><span>Yazar</span></p>
+    <p class="hero-roles"><span>Hafıza derleyicisi</span><span>Doğa fotoğrafçısı</span><span>Çevre savunucusu</span><span>Yazar</span></p>
     <h1>Mustafa<br>Ünal</h1>
     <p class="hero-motto">Bir ömür, birçok iz.</p>
     <p class="hero-lead">Kendi hafızasını ve memleketinin hafızasını yazıya, fotoğrafa ve arşive dönüştürüyor. Kaybolmaya yüz tutmuş sesleri, yüzleri ve yerleri, Acıpayam’dan Denizli’ye, kayda geçiriyor.</p>

@@ -827,7 +827,10 @@ body.has-gecis { padding-bottom: 4.5rem; }
 :root[data-theme="light"] .kucuk-link:hover { background: rgba(122,85,32,.08); }
 :root[data-theme="light"] .kucuk-durum { background: rgba(122,85,32,.1); }
 @media (max-width: 420px) { .kucuk-link { grid-template-columns: 64px 1fr; } }
-/* tanıtım satırı: üç ayrı satır, sola hizalı, satır içinde kırılmaz */
-.hero-roles { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; line-height: 1.2; }
-.hero-roles span { display: flex; align-items: center; gap: .7rem; white-space: nowrap; }
-.hero-roles span::before { content: ""; flex: none; width: 1.1rem; height: 1px; background: var(--pirinc); }
+/* tanıtım satırı: dört ayrı satır, başında küçük nokta, sola hizalı, satır içinde kırılmaz */
+.hero-roles { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; line-height: 1.2; font-size: .78rem; letter-spacing: .2em; }
+.hero-roles span { display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
+.hero-roles span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--pirinc); }
+/* Hatırla Ey Denizli kapağı koyu zeminde kaybolmasın: çok ince, belli belirsiz kenar (gölge aynen kalır) */
+img[src*="/kapak/hatirla-ey-denizli"]:not([src*="buyuk"]) { outline: 1px solid rgba(217,189,133,.18); outline-offset: -1px; }
+:root[data-theme="light"] img[src*="/kapak/hatirla-ey-denizli"]:not([src*="buyuk"]) { outline-color: rgba(0,0,0,.12); }
