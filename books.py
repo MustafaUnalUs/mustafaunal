@@ -79,6 +79,17 @@ BOOKS = [
     {"slug": "kelekcide-yasamak", "title": "Kelekçi’de Yaşamak", "author": "Dr. Oktar Öner", "editor": "Mustafa Ünal",
      "role": "Yayına hazırlık", "intro": PAGES["kelekcide-yasamak"]["intro"], "audio": PAGES["kelekcide-yasamak"]["audio_full"],
      "quote": PAGES["kelekcide-yasamak"]["quote"]},
+    {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "subtitle": "Denizli üzerine araştırma dosyaları", "author": "Mustafa Ünal",
+     "by": "Yayına hazırlayan: Mustafa Ünal", "role": "Eski Denizli · Araştırma kitabı", "soon": True,
+     "status": "Eski Denizli araştırma dosyalarından hazırlanıyor",
+     "note": "Yeni belgeler bulundukça büyüyecek; yayımlandığında burada okunabilecek, PDF olarak indirilebilecek.",
+     "intro": "Kaleiçi’nden Goca Mektep’e, yazlık sinemalardan Çürüksu Vadisi’nin antik kentlerine uzanan Eski Denizli araştırma dosyaları bu kitapta bir araya geliyor. Fotoğraflar, gazete kupürleri ve tanıklıklar kaynaklarıyla yan yana duruyor.",
+     "ext": [("Kitap hakkında", "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli"), ("Araştırma dosyaları", "https://eskidenizli.com/arastirma/")]},
+    {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli", "subtitle": "Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
+     "by": "Derleyen: Mustafa Ünal", "role": "Eski Denizli · Fotoğraf albümü", "soon": True,
+     "status": "Albüm hazırlanıyor", "note": "Ücretsiz dağıtılacak; satılmayacak.",
+     "intro": "Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler.",
+     "ext": [("Albüm hakkında", "https://eskidenizli.com/kitaplik/#kitabimiz"), ("eskidenizli.com", "https://eskidenizli.com/")]},
 ]
 SERIES = [b for b in BOOKS if b.get("seri")]
 for b in BOOKS:
@@ -225,12 +236,15 @@ def build_pdf(b, layout):
 
 
 def build_book(b, layout):
-    by = E(b["author"]) + (f" · Editör: {E(b['editor'])}" if b.get("editor") else "")
+    by = E(b["by"]) if b.get("by") else E(b["author"]) + (f" · Editör: {E(b['editor'])}" if b.get("editor") else "")
     kicker = f"US’lu Anlatılar · {b['seri']}" if b.get("seri") else b.get("role", "")
     sub = f'<p class="bk-sub">{E(b["subtitle"])}</p>' if b.get("subtitle") else ""
     if b.get("soon"):
         facts = ""
-        actions = f'<p class="bk-status"><b>Henüz yayında değil.</b> {E(b["status"])}. Yayımlandığında burada okunabilecek, PDF olarak indirilebilecek.</p>'
+        actions = f'<p class="bk-status"><b>Henüz yayında değil.</b> {E(b["status"])}. {E(b.get("note") or "Yayımlandığında burada okunabilecek, PDF olarak indirilebilecek.")}</p>'
+        if b.get("ext"):
+            actions += (f'<div class="bk-actions ba-n{len(b["ext"]) - 1}">' + "".join(
+                f'<a class="ba{" ba-main" if i == 0 else ""}" href="{E(u)}" rel="noopener"><span>{E(t)}</span></a>' for i, (t, u) in enumerate(b["ext"])) + "</div>")
         body_main = ""
     else:
         facts = ""

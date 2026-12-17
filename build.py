@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "50"
+ASSET_V = "51"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -41,7 +41,12 @@ OTHERS = [
     {"slug": "bana-koyunu-anlat", "title": "Bana Köyünü Anlat", "role": "Sözlü tarih", "who": [("Yazar", "Sabit Kızılhan"), ("Editör", "Mustafa Ünal")], "path": "/kitaplar/bana-koyunu-anlat/",
      "line": "Acıpayam köylerinin anlatıcılarıyla hazırlanan sözlü tarih çalışması."},
     {"slug": "kelekcide-yasamak", "title": "Kelekçi’de Yaşamak", "role": "Hatıra kitabı", "who": [("Yazar", "Dr. Oktar Öner"), ("Yayına hazırlayan", "Mustafa Ünal")],
-     "path": "/kitaplar/kelekcide-yasamak/", "line": "El yazmaları, mektuplar ve radyo kayıtlarıyla bir Kelekçi hafızası."},
+     "path": "/kitaplar/kelekcide-yasamak/", "line": "El yazmaları, mektuplar ve radyo kayıtlarıyla bir Kelekçi hafızası."},]
+EDEN = [
+    {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "role": "Araştırma kitabı", "soon": True, "who": [("Yayına hazırlayan", "Mustafa Ünal")],
+     "path": "/kitaplar/hatirla-ey-denizli/", "line": "Eski Denizli araştırma dosyaları; fotoğraf, belge ve tanıklıklarla."},
+    {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "role": "Fotoğraf albümü", "soon": True, "who": [("Derleyen", "Mustafa Ünal")],
+     "path": "/kitaplar/eski-denizli-ortak-hafiza/", "line": "Eski Denizli arşivinden 237 fotoğraf ve belgeyle Denizli’nin albümü."},
 ]
 
 SALONS = [("kitaplar", "Kitaplar"), ("fotograflar", "Fotoğraflar"), ("mazi", "Mazi"), ("doga", "Doğa"),
@@ -158,6 +163,15 @@ def book(b, series=False):
             + f'<span class="book-line">{E(b["line"])}</span><span class="book-act">{act}</span></a></li>')
 
 
+def book_small(b):
+    """Seride henüz yayınlanmamış kitap: küçük, ikincil kart."""
+    sub = f"Kitap {b['no']}" + (f" · {b['tag']}" if b.get("tag") else "")
+    return (f'<li class="kucuk"><a class="kucuk-link" href="{b["path"]}">'
+            f'<span class="kucuk-kapak">{ph("/img/kapak/" + b["slug"] + ".webp?v=" + ASSET_V, b["title"] + " kapağı", "cover", 400, 620)}</span>'
+            f'<span class="kucuk-govde"><span class="book-meta">{E(sub)}</span><span class="kucuk-baslik">{E(b["title"])}</span>'
+            f'<span class="kucuk-satir">{E(b["line"])}</span><span class="kucuk-durum">Hazırlanıyor</span></span></a></li>')
+
+
 def card(img, kicker, title, text, href, btn, alt=""):
     pic = f'<span class="card-pic">{ph(img, alt or title)}</span>' if img else ""
     return (f'<li class="card"><a href="{E(href)}">{pic}<span class="card-body"><span class="card-kicker">{E(kicker)}</span>'
@@ -189,7 +203,8 @@ def build_home():
     h = D["hero"]
     hero_photo = next((p for p in D["photos"] if "photo-18" in p["img"]), D["photos"][0])   # şimşek
     guide = "".join(f'<li><a href="#{a}"><span>{i}</span>{E(t)}</a></li>' for i, (a, t) in enumerate(SALONS, 1))
-    series = "".join(book(b, True) for b in SERIES)
+    series = "".join(book(b, True) for b in SERIES if not b.get("soon"))
+    series_soon = "".join(book_small(b) for b in SERIES if b.get("soon"))
     others = "".join(book(b) for b in OTHERS)
     photos = "".join(
         f'<li><button type="button" class="photo" data-full="{p["img"]}" data-label="Fotoğraf {i:02d}" aria-label="Fotoğraf {i:02d}: büyüt">'
@@ -229,10 +244,10 @@ def build_home():
     body = f"""
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-roles">Yazar · Fotoğrafçı · Yerel hafıza</p>
+    <p class="hero-roles"><span>Hafıza derleyicisi</span><span>Doğa fotoğrafçısı</span><span>Yazar</span></p>
     <h1>Mustafa<br>Ünal</h1>
     <p class="hero-motto">Bir ömür, birçok iz.</p>
-    <p class="hero-lead">1969’da Balkıca’da başlayan bir hayat. Kitaplar, yaklaşık 250 bin fotoğraf, Acıpayam.com ve Eski Denizli ile yaşananları kaybolmadan görmek, unutmadan aktarmak için.</p>
+    <p class="hero-lead">Kendi hafızasını ve memleketinin hafızasını yazıya, fotoğrafa ve arşive dönüştürüyor. Kaybolmaya yüz tutmuş sesleri, yüzleri ve yerleri, Acıpayam’dan Denizli’ye, kayda geçiriyor.</p>
     <p class="hero-actions"><a class="btn" href="#kitaplar">Kitaplarım</a><a class="btn btn-line" href="#fotograflar">Fotoğraflarım</a></p>
     {books.share_mini()}
   </div>
@@ -244,17 +259,16 @@ def build_home():
 
 <div class="devam-yer devam-yer-mu" data-devam-yer></div>
 <section class="salon" id="kitaplar" aria-labelledby="kitaplar-baslik">
-  {salon_head(1, "kitaplar", "Kitaplar", "Hepsi ücretsiz; internette okunur, PDF olarak indirilir. Bir kitaba dokunun, sayfası açılsın.")}
+  {salon_head(1, "kitaplar", "Kitaplar", "Bütün kitaplar okura açık. Ücretsiz okuyabilir, sesli dinleyebilir ya da PDF olarak indirebilirsiniz. Kitabın kapağına dokunun.")}
   <p class="kit-ust"><a class="btn" href="/kitaplar/icimde-kalan-cocuk/">Seriye <em>İçimde Kalan Çocuk</em> ile başlayın →</a><a class="btn btn-line" href="/yazilar/">Yazı defteri</a></p>
   <h3 class="row-title">US’lu Anlatılar <span>Altı kitaplık seri · <a href="/uslu-anlatilar/">Okuma sırası ve seri hakkında</a></span></h3>
   <ol class="shelf is-series">{series}</ol>
+  <p class="seri-alt">Hazırlanan kitaplar <span>Yayınlandıkça yukarıdaki rafa geçecek</span></p>
+  <ol class="raf-kucuk" start="4">{series_soon}</ol>
+  <h3 class="row-title" id="eski-denizli">Eski Denizli <span>Hazırlanan iki yayın · <a href="https://eskidenizli.com/kitaplik/" rel="noopener">eskidenizli.com</a></span></h3>
+  <ul class="shelf">{"".join(book(b) for b in EDEN)}</ul>
   <h3 class="row-title">Editörlüğünü yaptığım kitaplar <span>Başka yazarların eserleri</span></h3>
   <ul class="shelf">{others}</ul>
-  <h3 class="row-title">Hazırlanıyor <span>Derlediğim fotoğraf kitabı</span></h3>
-  <div class="hz-kitap"><figure class="bk-covers hz-kutu"><button type="button" class="zoom hz-kapak" data-full="/img/kitap-eski-denizli-buyuk.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · ön kapak" aria-label="Ön kapağı büyütün"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></button><button type="button" class="zoom hz-arka" data-full="/img/kitap-eski-denizli-arka.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak"><span>Arka kapak</span></button></figure>
-    <div><p class="hz-ust">Fotoğraf kitabı · Hazırlanıyor</p><h4>Eski Denizli: Denizli’nin Ortak Hafızası</h4>
-    <p>Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler. Ücretsiz dağıtılacak; satılmayacak.</p>
-    <p class="hero-actions"><a class="btn" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener">Kitap hakkında</a><a class="btn btn-line" href="https://eskidenizli.com/" rel="noopener">eskidenizli.com</a></p></div></div>
   <h3 class="row-title" id="yazilar">Yazı defteri <span>Kitap dışındaki kısa yazılar</span></h3>
   <ul class="yz-list yz-ana">{"".join(f'<li><a href="/yazilar/{y["slug"]}/"><span class="yz-t">{E(y["date"])}</span><b>{E(y["title"])}</b><span>{E(y["ozet"])}</span></a></li>' for y in YAZILAR[:3])}</ul>
   <p class="more-link"><a href="/yazilar/">Bütün yazılar</a></p>
