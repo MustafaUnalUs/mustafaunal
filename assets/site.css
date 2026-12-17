@@ -845,3 +845,15 @@ img[src*="/kapak/hatirla-ey-denizli"]:not([src*="buyuk"]) { outline: 1px solid r
 .btn-line { background: none; color: var(--isik); box-shadow: none; }
 :root[data-theme="light"] .btn { color: #fff; box-shadow: none; }
 :root[data-theme="light"] .btn-line { color: var(--isik); background: none; }
+
+/* paylaş ve WhatsApp düğmeleri: tek renk; ince zeytin kenar, sade zeytin simge, uygulama renkleri yok */
+body .sh.sh.sh { background: transparent !important; color: var(--pirinc-acik) !important; box-shadow: inset 0 0 0 1px var(--pirinc) !important; filter: none !important; }
+body .sh.sh.sh:hover, body .sh.sh.sh:focus-visible { background: rgba(188,197,126,.14) !important; color: var(--pirinc-acik) !important; box-shadow: inset 0 0 0 1px var(--pirinc-acik) !important; }
+:root[data-theme="light"] body .sh.sh.sh:hover, :root[data-theme="light"] body .sh.sh.sh:focus-visible { background: rgba(76,90,29,.08) !important; }
+body .reader .sh.sh.sh { color: #4c5a1d !important; box-shadow: inset 0 0 0 1px #7d8a45 !important; }
+body .reader .sh.sh.sh:hover, body .reader .sh.sh.sh:focus-visible { background: rgba(76,90,29,.08) !important; color: #3a4614 !important; }
+.wa-yuzen, .foot-wa { background: var(--btn); color: #f6ecd6 !important; box-shadow: inset 0 0 0 1px rgba(188,197,126,.55), 0 10px 24px -8px rgba(0,0,0,.45); }
+.foot-wa { box-shadow: inset 0 0 0 1px rgba(188,197,126,.55); }
+.wa-yuzen:hover, .foot-wa:hover { background: var(--btn-h); color: #fff !important; filter: none; }
+:root[data-theme="light"] .wa-yuzen, :root[data-theme="light"] .foot-wa { color: #fff !important; box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
+:root[data-theme="light"] .foot-wa { box-shadow: none; }
