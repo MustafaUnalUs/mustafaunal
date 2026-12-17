@@ -827,10 +827,12 @@ body.has-gecis { padding-bottom: 4.5rem; }
 :root[data-theme="light"] .kucuk-link:hover { background: rgba(122,85,32,.08); }
 :root[data-theme="light"] .kucuk-durum { background: rgba(122,85,32,.1); }
 @media (max-width: 420px) { .kucuk-link { grid-template-columns: 64px 1fr; } }
-/* tanıtım satırı: dört ayrı satır, başında küçük nokta, sola hizalı, satır içinde kırılmaz */
-.hero-roles { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; line-height: 1.2; font-size: .78rem; letter-spacing: .2em; }
-.hero-roles span { display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
-.hero-roles span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--pirinc); }
+/* künye: adın altında dört unvan, iki satırda, araları küçük pirinç nokta; küçük ve sakin, sola hizalı, satır içinde kırılmaz */
+.hero h1 { margin-bottom: 1.1rem; }
+.hero-roles { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; line-height: 1.2; font-size: .74rem; font-weight: 500; letter-spacing: .2em; color: var(--soluk); margin: 0 0 1.8rem; }
+.hero-roles span { display: block; white-space: nowrap; }
+.hero-roles i { font-style: normal; color: var(--pirinc); margin: 0 .55em 0 .35em; }
+@media (max-width: 520px) { .hero-roles { font-size: min(.74rem, 2.9vw); letter-spacing: .12em; } }
 /* Hatırla Ey Denizli kapağı koyu zeminde kaybolmasın: çok ince, belli belirsiz kenar (gölge aynen kalır) */
 img[src*="/kapak/hatirla-ey-denizli"]:not([src*="buyuk"]) { outline: 1px solid rgba(217,189,133,.18); outline-offset: -1px; }
 :root[data-theme="light"] img[src*="/kapak/hatirla-ey-denizli"]:not([src*="buyuk"]) { outline-color: rgba(0,0,0,.12); }
