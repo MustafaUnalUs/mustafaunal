@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "56"
+ASSET_V = "57"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -255,6 +255,31 @@ def build_home():
     <span class="halo" aria-hidden="true"></span>
     <img src="{h["portrait"]}" alt="Mustafa Ünal" width="700" height="700">
   </figure>
+</section>
+
+<section class="site-intro-film" id="tanitim-filmi" aria-labelledby="tanitim-filmi-baslik">
+  <div class="site-intro-film-card">
+    <div class="site-intro-film-copy">
+      <p class="salon-no">Tanıtım filmi · 90 saniye</p>
+      <h2 id="tanitim-filmi-baslik">Bir ömür, birçok iz.</h2>
+      <p>Mustafa Ünal’ın fotoğraf arşivine, kitaplarına ve yerel hafıza çalışmalarına kısa bir bakış.</p>
+      <p class="site-intro-film-credit">Müzik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100010">Kevin MacLeod, “White”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
+    </div>
+    <video controls preload="none" playsinline width="1280" height="720" aria-labelledby="tanitim-filmi-baslik" poster="/filmler/mustafa-unal-site-tanitimi.webp">
+      <source src="/filmler/mustafa-unal-site-tanitimi.mp4" type="video/mp4">
+      <p>Tarayıcınız videoyu oynatamıyor. <a href="/filmler/mustafa-unal-site-tanitimi.mp4">Tanıtım filmini açın</a>.</p>
+    </video>
+    <details class="site-intro-film-transcript">
+      <summary>Video metnini okuyun</summary>
+      <p>Mustafa Ünal. Hafıza derleyicisi, doğa fotoğrafçısı, çevre savunucusu ve yazar.</p>
+      <p>Açık bir kır yolundan, örümceğin incecik ağına. Fotoğraf seçkisinde gözden kaçabilecek ayrıntılar da var. Bir meydanda buluşan insanlar, ateşte kaynayan bir kazan, siyah beyaz bir portre. Fotoğraf bazen söze gerek bırakmıyor.</p>
+      <p>Kelekçi’de bir yağmur duası. Yeri ve tarihiyle saklanan kareler, bir günün nasıl yaşandığını hatırlatıyor. Ama bu hikâye yalnızca geriye bakmıyor. Dalaman Çayı’ndaki kirliliğin gündemde kalması için verilen uğraşın izleri de burada.</p>
+      <p>Yazıya geçtiğimizde, çocukluk anılarından teknolojiye ve yapay zekâyla kurulan düşlere uzanan kitaplar çıkıyor karşımıza. Kitapları ücretsiz okuyabilir, PDF olarak indirebilir ya da sesli dinleyebilirsiniz.</p>
+      <p>Yazı defteri, kitaplardan parçalar, ses ve görüntü kayıtları. Anlatının her yerde başka bir biçimi var. Mazi, kişisel ve yöresel arşivin buluştuğu yer. Balkıca’dan başlayan hatıralara fotoğraflar ve belgeler eşlik ediyor.</p>
+      <p>Çalışmalar bölümünde Acıpayam.com, Eski Denizli ve başka projeler bir araya geliyor. Basın ve arşiv sayfasıysa bu işlerin zaman içinde bıraktığı izleri bir arada gösteriyor.</p>
+      <p>Bir ömür, birçok iz. Mustafaunal.tr.</p>
+    </details>
+  </div>
 </section>
 
 <div class="devam-yer devam-yer-mu" data-devam-yer></div>

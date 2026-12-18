@@ -7,7 +7,7 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET" || u.origin !== location.origin || r.headers.has("range") || /\.(mp3|m4a|pdf)$/i.test(u.pathname)) return;
+  if (r.method !== "GET" || u.origin !== location.origin || r.headers.has("range") || /\.(mp3|m4a|mp4|pdf)$/i.test(u.pathname)) return;
   if (r.mode === "navigate") {
     e.respondWith(fetch(r).then((res) => { const k = res.clone(); caches.open(SURUM).then((c) => c.put(r, k)); return res; })
       .catch(() => caches.match(r).then((x) => x || caches.match("/cevrimdisi.html"))));

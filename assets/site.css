@@ -857,3 +857,15 @@ body .reader .sh.sh.sh:hover, body .reader .sh.sh.sh:focus-visible { background:
 .wa-yuzen:hover, .foot-wa:hover { background: var(--btn-h); color: #fff !important; filter: none; }
 :root[data-theme="light"] .wa-yuzen, :root[data-theme="light"] .foot-wa { color: #fff !important; box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
 :root[data-theme="light"] .foot-wa { box-shadow: none; }
+
+/* Ana sayfa tanıtım filmi */
+.site-intro-film { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: clamp(1.5rem, 4vw, 3rem) auto; padding-inline: var(--gutter); }
+.site-intro-film-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(1rem, 3vw, 2.6rem); padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid color-mix(in srgb, var(--pirinc) 54%, transparent); border-radius: 12px; background: var(--duvar-2); }
+.site-intro-film-copy { min-width: 0; }
+.site-intro-film-copy h2 { font-size: clamp(1.8rem, 3.2vw, 3rem); }
+.site-intro-film-copy .site-intro-film-credit { margin-bottom: 0; color: var(--soluk); font-size: .88rem; }
+.site-intro-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #10211a; border-radius: 6px; }
+.site-intro-film-transcript { grid-column: 1 / -1; border-top: 1px solid color-mix(in srgb, var(--pirinc) 43%, transparent); padding-top: .65rem; }
+.site-intro-film-transcript summary { cursor: pointer; color: var(--isik); font-size: .98rem; font-weight: 600; }
+.site-intro-film-transcript p { font-size: 1rem; margin: .85rem 0 0; max-width: 74ch; }
+@media (max-width: 760px) { .site-intro-film-card { grid-template-columns: minmax(0, 1fr); } }
