@@ -865,7 +865,12 @@ body .reader .sh.sh.sh:hover, body .reader .sh.sh.sh:focus-visible { background:
 .site-intro-film-copy h2 { font-size: clamp(1.8rem, 3.2vw, 3rem); }
 .site-intro-film-copy .site-intro-film-credit { margin-bottom: 0; color: var(--soluk); font-size: .88rem; }
 .site-intro-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #10211a; border-radius: 6px; }
-.site-intro-film-transcript { grid-column: 1 / -1; border-top: 1px solid color-mix(in srgb, var(--pirinc) 43%, transparent); padding-top: .65rem; }
-.site-intro-film-transcript summary { cursor: pointer; color: var(--isik); font-size: .98rem; font-weight: 600; }
-.site-intro-film-transcript p { font-size: 1rem; margin: .85rem 0 0; max-width: 74ch; }
 @media (max-width: 760px) { .site-intro-film-card { grid-template-columns: minmax(0, 1fr); } }
+
+.site-film-player{position:relative;min-width:0}
+.site-film-play:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;background:transparent;color:white;cursor:pointer}
+.site-film-play span{display:grid;place-items:center;width:clamp(64px,22%,92px);height:clamp(48px,15vw,64px);border-radius:16px;background:#b00020;border:2px solid #fff;box-shadow:0 4px 18px #000a}
+.site-film-play svg{width:27px;height:27px}
+.site-film-play:hover span,.site-film-play:focus-visible span{background:#d00026}
+.site-film-play:focus-visible{outline:3px solid white;outline-offset:3px;border-radius:6px}
+.site-film-error:not([hidden]){position:absolute;bottom:.4rem;left:.5rem;right:.5rem;padding:.25rem .5rem;color:#fff;background:#152921;border-radius:.25rem;font-size:.85rem}
