@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "66"
+ASSET_V = "67"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -272,7 +272,7 @@ def build_home():
 <script src="/assets/site-intro-film.js?v={ASSET_V}" defer></script>
 
 <section class="salon" id="kitaplar" aria-labelledby="kitaplar-baslik">
-  <header class="salon-head"><p class="salon-no">Salon 1</p><h2 id="kitaplar-baslik">Kitaplar</h2></header>
+  <h2 id="kitaplar-baslik" class="book-section-title">Kitaplar</h2>
   <div class="devam-yer devam-yer-mu" data-devam-yer></div>
   <p class="kit-ust"><a class="btn" href="/kitaplar/icimde-kalan-cocuk/">Seriye <em>İçimde Kalan Çocuk</em> ile başlayın →</a><a class="btn btn-line" href="/yazilar/">Yazı defteri</a></p>
   <h3 class="row-title">US’lu Anlatılar <span>Altı kitaplık seri · <a href="/uslu-anlatilar/">Okuma sırası ve seri hakkında</a></span></h3>

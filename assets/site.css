@@ -935,5 +935,13 @@ body .reader .sh.sh.sh:hover, body .reader .sh.sh.sh:focus-visible { background:
 /* Unvanlar portre ile sloganın arasında, kitap başlığı tek başına. */
 .hero .hero-roles{gap:.3rem;margin:0 0 .8rem;line-height:1.35;letter-spacing:.1em}
 .hero .hero-roles span{white-space:normal}
-#kitaplar>.salon-head{grid-template-columns:1fr;padding-bottom:.8rem;margin-bottom:1.1rem}
 @media(max-width:959px){.hero{row-gap:.9rem}.hero .hero-roles{margin-bottom:.65rem}}
+
+/* Ana sayfa: ilk kitap rafına doğrudan geçiş. */
+.hero{padding-bottom:clamp(.65rem,1.2vw,1.1rem)}
+#kitaplar{padding-top:clamp(.85rem,1.7vw,1.35rem)}
+#kitaplar>.book-section-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#kitaplar>.kit-ust{margin-top:0;margin-bottom:.8rem}
+#kitaplar>.kit-ust+.row-title{margin-top:.9rem}
+#kitaplar>.devam-yer-mu{margin-bottom:.25rem}
+@media(max-width:959px){.hero-text{padding-bottom:.5rem}}
