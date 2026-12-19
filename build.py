@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "58"
+ASSET_V = "59"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -257,22 +257,25 @@ def build_home():
   </figure>
 </section>
 
-<section class="site-intro-film" id="tanitim-filmi" aria-labelledby="tanitim-filmi-baslik">
-  <div class="site-intro-film-card">
-    <div class="site-intro-film-copy">
-      <p class="salon-no">Tanıtım filmi · 90 saniye</p>
-      <h2 id="tanitim-filmi-baslik">Bir ömür, birçok iz.</h2>
-      <p>Mustafa Ünal’ın fotoğraf arşivine, kitaplarına ve yerel hafıza çalışmalarına kısa bir bakış.</p>
-      <p class="site-intro-film-credit">Müzik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100010">Kevin MacLeod, “White”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
+<section class="site-film" id="tanitim-filmi" aria-labelledby="tanitim-filmi-baslik">
+  <div class="site-film-in">
+    <header class="site-film-head"><h2 id="tanitim-filmi-baslik">Bir ömür, birçok iz.</h2><span>90 saniye</span></header>
+    <div class="site-film-player" data-film-player>
+      <div class="site-film-screen">
+        <video id="site-intro-video" controls controlslist="nofullscreen noremoteplayback" preload="none" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" aria-labelledby="tanitim-filmi-baslik" poster="/filmler/mustafa-unal-site-tanitimi.webp">
+        <source src="/filmler/mustafa-unal-site-tanitimi.mp4" type="video/mp4">
+        <p>Tarayıcınız videoyu oynatamıyor. <a href="/filmler/mustafa-unal-site-tanitimi.mp4">Tanıtım filmini açın</a>.</p>
+      </video>
+        <button type="button" class="site-film-start" data-film-start aria-controls="site-intro-video" aria-label="Tanıtım filmini oynat" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="site-film-buttons" data-film-controls hidden>
+        <button type="button" data-film-toggle aria-controls="site-intro-video" aria-label="Oynat"><span data-film-play-icon><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span><span data-film-pause-icon hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></span></button>
+        <input type="range" data-film-seek min="0" max="90" value="0" step="0.1" aria-label="Videoda ilerle" disabled>
+        <button type="button" data-film-mute aria-controls="site-intro-video" aria-label="Sesi kapat"><span data-film-sound-icon><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm11-1a4 4 0 010 8v-2a2 2 0 000-4zm2-4a8 8 0 010 16v-2a6 6 0 000-12z"/></svg></span><span data-film-muted-icon hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm12 .3 2 2 2-2 1.4 1.4-2 2 2 2L19 16l-2-2-2 2-1.4-1.3 2-2-2-2z"/></svg></span></button>
+      </div>
+      <p class="site-film-status" data-film-status role="status" hidden></p>
     </div>
-    <div class="site-film-player" data-site-film>
-    <video id="site-intro-video" controls preload="none" playsinline webkit-playsinline width="1280" height="720" aria-labelledby="tanitim-filmi-baslik" poster="/filmler/mustafa-unal-site-tanitimi.webp">
-      <source src="/filmler/mustafa-unal-site-tanitimi.mp4" type="video/mp4">
-      <p>Tarayıcınız videoyu oynatamıyor. <a href="/filmler/mustafa-unal-site-tanitimi.mp4">Tanıtım filmini açın</a>.</p>
-    </video>
-    <button class="site-film-play" type="button" aria-label="Tanıtım filmini oynat" aria-controls="site-intro-video" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M7 3.5v17L21 12 7 3.5Z"/></svg></span></button>
-    <p class="site-film-error" data-site-film-error role="status" hidden></p>
-    </div>
+    <p class="site-film-credit">Müzik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100010">Kevin MacLeod, “White”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
   </div>
 </section>
 <script src="/assets/site-intro-film.js?v={ASSET_V}" defer></script>
