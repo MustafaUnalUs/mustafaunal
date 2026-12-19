@@ -926,11 +926,14 @@ body .reader .sh.sh.sh:hover, body .reader .sh.sh.sh:focus-visible { background:
 /* Ana sayfa: ad bir kez, unvanlar logonun yanında. */
 .bar .name-stack{display:flex;flex-direction:column;min-width:0;gap:.25rem}
 .bar .name-title{display:block}
-.bar .name-roles{display:grid;gap:.12rem;color:var(--soluk);font:600 .66rem/1.15 var(--sans);letter-spacing:.025em}
-.bar .name-roles>span{display:block}
 .hero h1.hero-motto{font:italic 400 clamp(1.75rem,3.35vw,3rem)/1.06 var(--serif);color:var(--pirinc-acik);letter-spacing:0;margin:0 0 1rem}
 .devam-yer-mu{padding:0;margin:0 0 .55rem;max-width:none}
 .devam-ana-kucuk{display:inline-flex;align-items:center;min-height:30px;color:var(--soluk);font:600 .76rem/1.2 var(--sans);text-decoration:underline;text-underline-offset:.2em}
 .devam-ana-kucuk:hover,.devam-ana-kucuk:focus-visible{color:var(--isik)}
 @media(min-width:960px){.hero{padding-block:clamp(1.65rem,3.6vw,3.6rem) clamp(1.4rem,2.8vw,2.6rem)}}
-@media(max-width:460px){.bar .name:has(.name-roles){gap:.3rem;min-width:0}.bar .name:has(.name-roles) .name-ikon{width:1.4rem;height:1.4rem;margin-right:0}.bar .name:has(.name-roles) .name-title{font-size:1.05rem}.bar .name-roles{font-size:.57rem;letter-spacing:0;line-height:1.14}}
+
+/* Unvanlar portre ile sloganın arasında, kitap başlığı tek başına. */
+.hero .hero-roles{gap:.3rem;margin:0 0 .8rem;line-height:1.35;letter-spacing:.1em}
+.hero .hero-roles span{white-space:normal}
+#kitaplar>.salon-head{grid-template-columns:1fr;padding-bottom:.8rem;margin-bottom:1.1rem}
+@media(max-width:959px){.hero{row-gap:.9rem}.hero .hero-roles{margin-bottom:.65rem}}
