@@ -19,7 +19,7 @@ ORIGIN = "https://mustafaunal.tr"
 # SITE_MODE=canli: mustafaunal.tr için (arama motorlarına açık, test notu yok). Varsayılan: test.
 CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 READER = "https://acipayam.com"
-ASSET_V = "60"
+ASSET_V = "61"
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 SERIES = [
@@ -244,7 +244,7 @@ def build_home():
     body = f"""
 <section class="hero">
   <div class="hero-text">
-    <h1>Mustafa<br>Ünal</h1>
+    <h1>Mustafa Ünal</h1>
     <p class="hero-roles"><span>Hafıza derleyicisi<i aria-hidden="true">·</i>Doğa fotoğrafçısı</span><span>Çevre savunucusu<i aria-hidden="true">·</i>Yazar</span></p>
     <p class="hero-motto">Bir ömür, birçok iz.</p>
     <p class="hero-lead">Kendi hafızasını ve memleketinin hafızasını yazıya, fotoğrafa ve arşive dönüştürüyor. Kaybolmaya yüz tutmuş sesleri, yüzleri ve yerleri, Acıpayam’dan Denizli’ye, kayda geçiriyor.</p>
@@ -268,7 +268,6 @@ def build_home():
       <p class="site-film-status" data-film-status role="status" hidden></p>
     </div>
     <noscript><p><a href="/filmler/mustafa-unal-site-tanitimi.mp4">Tanıtım filmini izle</a></p></noscript>
-    <figcaption class="hero-film-credit">Müzik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100010">Kevin MacLeod, “White”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</figcaption>
   </figure>
 </section>
 <script src="/assets/site-intro-film.js?v={ASSET_V}" defer></script>
@@ -340,6 +339,7 @@ def build_home():
       <p class="now"><b>Şu sıralar</b> {E(a["now"])}</p>
       <blockquote>{E(a["quote"])}</blockquote></div>
   </div>
+  <p class="hero-film-credit">Tanıtım filmi · Müzik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100010">Kevin MacLeod, “White”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
 </section>
 """
     return layout("/", "Mustafa Ünal — Bir ömür, birçok iz.", body, cls="home")

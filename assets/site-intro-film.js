@@ -14,6 +14,7 @@
   const render = () => {
     const paused = video.paused || video.ended;
     stage.classList.toggle('is-film-playing', showing);
+    stage.closest('.hero-film').classList.toggle('has-active-film', showing);
     start.hidden = showing || fullscreen();
     controls.hidden = !showing && !fullscreen();
     play.setAttribute('aria-label', paused ? 'Oynat' : 'Duraklat');
