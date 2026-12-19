@@ -894,13 +894,31 @@ body .reader .sh.sh.sh:hover, body .reader .sh.sh.sh:focus-visible { background:
   .hero-film-stage.is-film-playing:not(:fullscreen) .hero-film-full{right:0;bottom:0}
 }
 
-/* Masaüstünde video gerçek 16:9 alanında; portre kutusu fare için sabit. */
+/* Masaüstü: metin ve video yan yana, aynı hizada. */
 @media (min-width:960px){
+  .hero{
+    grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr);
+    gap:clamp(1.75rem,4vw,4rem);
+    align-items:center;min-height:0;
+    padding-block:clamp(2rem,4.8vw,4.6rem) clamp(1.5rem,3vw,3rem)
+  }
+  .hero-text{padding-bottom:0}
+  .hero-portrait.hero-film{align-self:center;min-width:0;width:min(100%, 740px)}
+  .hero-film-stage:not(:fullscreen){aspect-ratio:auto;padding-bottom:48px}
+  .hero-film-stage:not(:fullscreen)::before{content:"";display:block;aspect-ratio:16/9}
+  .hero-film-stage:not(:fullscreen)>img{
+    position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 48px);
+    object-fit:contain;object-position:center
+  }
+  .hero-film-stage:not(:fullscreen)>.halo{
+    top:0;width:auto;height:calc(100% - 48px);aspect-ratio:1
+  }
+  .hero-film-stage:not(:fullscreen) .hero-film-start span{bottom:3rem}
   .hero-film-stage.is-film-playing:not(:fullscreen)>img,
   .hero-film-stage.is-film-playing:not(:fullscreen)>.halo{visibility:hidden}
   .hero-film-stage.is-film-playing:not(:fullscreen)>video{
-    inset:50% 0 auto;transform:translateY(-50%);height:auto;aspect-ratio:16/9
+    inset:0 0 auto;width:100%;height:calc(100% - 48px)
   }
   .hero-film-stage.is-film-playing:not(:fullscreen) .site-film-buttons,
-  .hero-film-stage.is-film-playing:not(:fullscreen) .hero-film-full{top:78.125%;bottom:auto;margin-top:.3rem}
+  .hero-film-stage.is-film-playing:not(:fullscreen) .hero-film-full{bottom:0}
 }
