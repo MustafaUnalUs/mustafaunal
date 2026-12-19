@@ -893,3 +893,14 @@ body .reader .sh.sh.sh:hover, body .reader .sh.sh.sh:focus-visible { background:
   .hero-film-stage.is-film-playing:not(:fullscreen) .site-film-buttons{position:relative;inset:auto;margin:.28rem 48px 0 0}
   .hero-film-stage.is-film-playing:not(:fullscreen) .hero-film-full{right:0;bottom:0}
 }
+
+/* Masaüstünde video gerçek 16:9 alanında; portre kutusu fare için sabit. */
+@media (min-width:960px){
+  .hero-film-stage.is-film-playing:not(:fullscreen)>img,
+  .hero-film-stage.is-film-playing:not(:fullscreen)>.halo{visibility:hidden}
+  .hero-film-stage.is-film-playing:not(:fullscreen)>video{
+    inset:50% 0 auto;transform:translateY(-50%);height:auto;aspect-ratio:16/9
+  }
+  .hero-film-stage.is-film-playing:not(:fullscreen) .site-film-buttons,
+  .hero-film-stage.is-film-playing:not(:fullscreen) .hero-film-full{top:78.125%;bottom:auto;margin-top:.3rem}
+}

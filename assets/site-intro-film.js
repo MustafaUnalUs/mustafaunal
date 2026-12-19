@@ -33,13 +33,24 @@
     mode = nextMode;
     say();
     if (video.ended) video.currentTime = 0;
-    video.muted = nextMode === 'hover';
-    const attempt = video.play();
-    if (attempt && attempt.catch) attempt.catch((error) => {
+    video.muted = false;
+    const failed = (error) => {
       if (token !== initiated || error.name === 'AbortError') return;
       mode = '';
       render();
       if (nextMode !== 'hover') say('Video başlatılamadı. Yeniden deneyin.');
+    };
+    const attempt = video.play();
+    if (attempt && attempt.catch) attempt.catch((error) => {
+      if (token !== initiated) return;
+      if (nextMode !== 'hover' || error.name !== 'NotAllowedError') {
+        failed(error);
+        return;
+      }
+      // Some browsers require a click before playing audio.
+      video.muted = true;
+      const silentAttempt = video.play();
+      if (silentAttempt && silentAttempt.catch) silentAttempt.catch(failed);
     });
     render();
   };
