@@ -331,9 +331,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   if (!son) return;
   const kitap = son.k || (document.querySelector(`a[href="${son.base}"] .book-title`) || {}).textContent || "";
   const a = document.createElement("a");
-  a.className = "devam devam-ana";
+  a.className = "devam-ana-kucuk";
   a.href = son.u + "#devam";
-  a.innerHTML = `<span class="devam-k">Okumaya devam edin${son.f ? " · %" + Math.max(1, Math.round(son.f * 100)) : ""}</span><b></b><span class="devam-go">Devam et <span aria-hidden="true">→</span></span>`;
-  a.querySelector("b").textContent = (kitap ? kitap.trim() + " · " : "") + (son.n ? son.n + ". " : "") + (son.t || "");
+  const chapter = (kitap ? kitap.trim() : "") + (son.n ? " · " + son.n + "." : "") + (son.t ? " " + son.t : "");
+  a.textContent = "Okumaya devam et →";
+  if (chapter.trim()) {
+    a.title = chapter.trim();
+    a.setAttribute("aria-label", "Okumaya devam et: " + chapter.trim());
+  }
   yer.appendChild(a);
 })();
