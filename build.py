@@ -300,6 +300,7 @@ def build_home():
 
 <section class="salon" id="fotograflar" aria-labelledby="fotograflar-baslik">
   {salon_head(2, "fotograflar", "Fotoğraflar", "Yaklaşık 250 bin kareden küçük bir seçki. Bir kareye dokunun; büyür, oklarla gezilir.")}
+  <p class="more-link"><a class="btn" href="/objektifimden/">Objektifimden: Fotoğraf arşivine gir</a></p>
   <ul class="grid3">{photos}</ul>
   <h3 class="row-title">{E(D['life']['title'])} <span>{E(D['life']['text'])}</span></h3>
   <ul class="grid4">{life}</ul>
