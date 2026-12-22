@@ -51,7 +51,7 @@ EDEN = [
 
 SALONS = [("kitaplar", "Kitaplar"), ("fotograflar", "Fotoğraflar"), ("mazi", "Mazi"), ("doga", "Doğa"),
           ("calismalar", "Çalışmalar"), ("basin", "Basın"), ("hakkimda", "Hakkımda")]
-NAV = [(f"#{a}", t) for a, t in SALONS[:2]] + [("/yazilar/", "Yazılar")] + [(f"#{a}", t) for a, t in SALONS[2:4]] + [("/gameks/", "GAMEKS"), ("#hakkimda", "Hakkımda")]
+NAV = [(f"#{a}", t) for a, t in SALONS[:2]] + [("/yazilar/", "Yazılar"), ("/zaman-tunelim/", "Zaman Tünelim")] + [(f"#{a}", t) for a, t in SALONS[2:4]] + [("/gameks/", "GAMEKS"), ("#hakkimda", "Hakkımda")]
 
 
 TEST_NOTE = ('<p class="foot-note">Bu adres, mustafaunal.tr içeriğiyle hazırlanmış yeni tasarımın test sürümüdür. '
@@ -307,6 +307,32 @@ def objektifimden_feature():
             f'<div class="obj-frames">{gallery}</div></a></section>')
 
 
+def zaman_tunelim_feature():
+    try:
+        data = json.loads((ROOT / "static" / "zaman-tunelim" / "data.json").read_text(encoding="utf-8"))
+        stats = data["stats"]
+        count = f'{int(stats["count"]):,}'.replace(",", ".")
+        photos = f'{int(stats["photoCount"]):,}'.replace(",", ".")
+    except (OSError, ValueError, TypeError, KeyError):
+        return ""
+    return ('''<style>
+    .zt-vitrin{max-width:calc(var(--wide) + 2 * var(--gutter));margin:0 auto clamp(1rem,2vw,1.8rem);padding:0 var(--gutter)}
+    .zt-vitrin-link{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem clamp(.9rem,2vw,1.6rem);border:1px solid #78835f;border-radius:.8rem;background:#273b2c;color:#f6ecd6;text-decoration:none}
+    .zt-vitrin-link:hover,.zt-vitrin-link:focus-visible{border-color:#ccd19d;outline-offset:3px}
+    .zt-vitrin-copy{min-width:0}.zt-vitrin-kicker{font:600 .72rem/1.3 var(--sans);color:#c5cf9b;letter-spacing:.05em;margin:0}
+    .zt-vitrin-title{font:400 clamp(1.8rem,3vw,2.6rem)/1.1 var(--serif);color:inherit;margin:.24rem 0}
+    .zt-vitrin-text{font:400 .87rem/1.45 var(--sans);color:#d4dfc6;margin:.25rem 0}
+    .zt-vitrin-open{white-space:nowrap;font:700 .9rem/1.3 var(--sans);color:#25382a;background:#c7d197;border-radius:.5rem;padding:.75rem 1rem}
+    :root[data-theme="light"] .zt-vitrin-link{background:#e8ecdd;color:#283e2c;border-color:#c1c6a1}
+    :root[data-theme="light"] .zt-vitrin-kicker,:root[data-theme="light"] .zt-vitrin-text{color:#405443}
+    :root[data-theme="light"] .zt-vitrin-open{background:#405b32;color:#fff}
+    @media(max-width:600px){.zt-vitrin-link{align-items:flex-start;flex-direction:column;gap:.55rem}.zt-vitrin-open{padding:.55rem .8rem}}
+    </style><section class="zt-vitrin" aria-labelledby="zt-vitrin-title"><a class="zt-vitrin-link" href="/zaman-tunelim/"><div class="zt-vitrin-copy">
+    <p class="zt-vitrin-kicker">2010–2026 · Sosyal medya arşivimden</p><h2 class="zt-vitrin-title" id="zt-vitrin-title">Zaman Tünelim</h2>'''
+    + f'<p class="zt-vitrin-text">{count} kayıt · {photos} fotoğraf · Tarihe göre yazılar ve paylaşımlar</p>'
+    + '<span class="zt-vitrin-text">Yıl, ay ve gün seçerek geçmişe yolculuk.</span></div><span class="zt-vitrin-open">Arşivi keşfet →</span></a></section>')
+
+
 def build_home():
     h = D["hero"]
     hero_photo = next((p for p in D["photos"] if "photo-18" in p["img"]), D["photos"][0])   # şimşek
@@ -372,6 +398,7 @@ def build_home():
 </section>
 <script src="/assets/site-intro-film.js?v={ASSET_V}" defer></script>
 {objektifimden_feature()}
+{zaman_tunelim_feature()}
 
 <section class="salon" id="kitaplar" aria-labelledby="kitaplar-baslik">
   <h2 id="kitaplar-baslik" class="book-section-title">Kitaplar</h2>
