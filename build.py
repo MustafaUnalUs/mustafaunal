@@ -210,20 +210,54 @@ def ilgili(cap):
             return f'<p class="ilgili"><a href="{u}">{E(t)} →</a></p>'
     return ""
 
+# Keep the original photo files and catalogue numbers; omit these three only from the homepage selection.
+SECKI_DISINDA = {"/img/photos/photo-38.webp", "/img/photos/photo-31.webp", "/img/photos/photo-25.webp"}
+SECKI_PATH = "/fotograflar/secme-album/"
+SOSYAL_ARSIV = "Objektifimden · 2010–2026 sosyal medya fotoğraf arşivimden"
+
+def selection_rows():
+    rows = []
+    life = {p["img"]: p for p in D["life"]["photos"]}
+    for no, p in enumerate(D["photos"], 1):
+        if p["img"] not in SECKI_DISINDA:
+            rows.append(dict(p, **{"no": no, "cap": life.get(p["img"], {}).get("cap", "")}))
+    seen = {p["img"] for p in rows}
+    next_no = len(D["photos"]) + 1
+    for p in D["life"]["photos"]:
+        if p["img"] not in seen and p["img"] not in SECKI_DISINDA:
+            rows.append(dict(p, no=next_no))
+            seen.add(p["img"])
+            next_no += 1
+    return rows
+
+def selection_markup(rows):
+    items = []
+    for p in rows:
+        no = p["no"]
+        cap = p.get("cap") or ""
+        label_text = f"Fotoğraf {no:02d}" + (f" · {cap}" if cap else "")
+        items.append(f'<li><button type="button" class="photo" data-full="{E(p["img"])}" data-label="{E(label_text)}" aria-label="{E(label_text)}: büyüt">'
+                     f'<span class="mat">{ph(p["img"], cap or p.get("alt") or "Mustafa Ünal fotoğrafı", w=p.get("w"), h=p.get("h"))}</span></button>'
+                     f'<p class="tag">No. {no:02d}{" · " + E(cap) if cap else ""}</p>{ilgili(cap) if cap else ""}</li>')
+    return "".join(items)
+
+def build_selection():
+    rows = selection_rows()
+    body = (f'<section class="salon" aria-labelledby="secme-baslik"><header class="salon-head">'
+            f'<p class="salon-no">Mustafa Ünal fotoğraf arşivinden</p><h1 id="secme-baslik">Objektifimden: Seçki</h1>'
+            f'<p class="salon-text">{len(rows)} fotoğraf. Bir kareye dokunun, albüm içinde gezinin.</p></header>'
+            f'<ul class="grid3" data-zoom-group aria-label="Objektifimden seçki albümü">{selection_markup(rows)}</ul>'
+            f'<p class="more-link"><a class="btn" href="/objektifimden/">{E(SOSYAL_ARSIV)}</a> <a class="btn btn-line" href="/#fotograflar">Ana sayfaya dön</a></p></section>')
+    return layout(SECKI_PATH, "Objektifimden: Seçki · Mustafa Ünal", body, desc="Mustafa Ünal’ın doğa ve yerel yaşam fotoğraflarından seçki.")
+
 def build_home():
     h = D["hero"]
     hero_photo = next((p for p in D["photos"] if "photo-18" in p["img"]), D["photos"][0])   # şimşek
     guide = "".join(f'<li><a href="#{a}"><span>{i}</span>{E(t)}</a></li>' for i, (a, t) in enumerate(SALONS, 1))
     own_books = "".join(book(b, True) for b in SERIES) + "".join(book(b) for b in EDEN)
     others = "".join(book(b) for b in OTHERS)
-    photos = "".join(
-        f'<li><button type="button" class="photo" data-full="{p["img"]}" data-label="Fotoğraf {i:02d}" aria-label="Fotoğraf {i:02d}: büyüt">'
-        f'<span class="mat">{ph(p["img"], p.get("alt") or "Mustafa Ünal fotoğrafı")}</span></button><p class="tag">No. {i:02d}</p></li>'
-        for i, p in enumerate(D["photos"], 1))
-    life = "".join(
-        f'<li><button type="button" class="photo" data-full="{p["img"]}" data-label="{E(p["cap"])}" aria-label="{E(p["cap"])}: büyüt">'
-        f'<span class="mat">{ph(p["img"], p["cap"])}</span></button><p class="tag">{E(p["cap"])}</p>{ilgili(p["cap"])}</li>'
-        for p in D["life"]["photos"])
+    photo_rows = selection_rows()
+    photos = selection_markup(photo_rows)
     tl = ""
     for t in D["timeline"]:
         links = "".join(f'<a href="{E("/gameks/" if l["href"] == "#gameks" else l["href"])}">{E(l["label"])}</a>' for l in t["links"])
@@ -330,10 +364,9 @@ def build_home():
 
 <section class="salon" id="fotograflar" aria-labelledby="fotograflar-baslik">
   {salon_head(2, "fotograflar", "Fotoğraflar", "Yaklaşık 250 bin kareden küçük bir seçki. Bir kareye dokunun; büyür, oklarla gezilir.")}
-  <p class="more-link"><a class="btn" href="/objektifimden/">Objektifimden: Fotoğraf arşivine gir</a></p>
-  <ul class="grid3">{photos}</ul>
-  <h3 class="row-title">{E(D['life']['title'])} <span>{E(D['life']['text'])}</span></h3>
-  <ul class="grid4">{life}</ul>
+  <p class="more-link"><a class="btn" href="/objektifimden/">{E(SOSYAL_ARSIV)}</a></p>
+  <h3 class="row-title"><a href="{SECKI_PATH}">Objektifimden: Seçki</a> <span>{len(photo_rows)} fotoğraf · Doğa ve yerel yaşam</span></h3>
+  <ul class="grid3" data-zoom-group aria-label="Objektifimden seçki albümü">{photos}</ul>
   <p class="more-link"><a class="btn btn-line" href="{E(D['photos_link']['href'])}">{E(D['photos_link']['label'])}</a></p>
 </section>
 
@@ -570,6 +603,7 @@ def main():
     (OUT / "gameks").mkdir()
     (OUT / "gameks" / "index.html").write_text(build_gameks(), encoding="utf-8")
     write("/uslu-anlatilar/", build_seri())
+    write(SECKI_PATH, build_selection())
     build_yazilar(write)
     nf = layout("/404", "Sayfa bulunamadı · Mustafa Ünal",
                 '<section class="lobby"><div class="lobby-text"><p class="salon-no">Kayıp eser</p><h1>Bu salon boş.</h1>'
