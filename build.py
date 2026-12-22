@@ -155,24 +155,13 @@ def book(b, series=False):
     soon = b.get("soon")
     sub = (f"Kitap {b['no']}" + (f" · {b['tag']}" if b.get("tag") else "")) if series else b["role"]
     anchor = ' id="eski-denizli"' if b["slug"] == "hatirla-ey-denizli" else ""
-    info = next(item for item in books.BOOKS if item["slug"] == b["slug"])
     badge = '<span class="rozet">Hazırlanıyor</span>' if soon else '<span class="rozet is-live">Yayında</span>'
-    if soon:
-        actions = f'<a class="book-action is-info" href="{b["path"]}">Kitabın sayfası →</a>'
-    else:
-        title = E(b["title"])
-        actions = f'<a class="book-action" href="{books.chapter_url(info, 0)}" aria-label="{title}: oku">Oku</a>'
-        if info.get("audio"):
-            actions += f'<a class="book-action" href="{b["path"]}#dinle" aria-label="{title}: dinle">Dinle</a>'
-        if info.get("pdf"):
-            actions += f'<a class="book-action" href="{info["pdf"]}" download aria-label="{title}: PDF indir">İndir</a>'
     return (f'<li{anchor} class="book{" is-soon" if soon else ""}"><a class="book-link" href="{b["path"]}">'
             f'<span class="spot">{ph("/img/kapak/" + b["slug"] + ".webp?v=" + ASSET_V, b["title"] + " kapağı", "cover", 400, 620)}'
             + badge + '</span>'
             f'<span class="book-meta">{E(sub)}</span><span class="book-title">{E(b["title"])}</span>'
             + "".join(f'<span class="book-who"><small>{E(r)}</small> {E(n)}</span>' for r, n in b.get("who", []))
-            + f'<span class="book-line">{E(b["line"])}</span></a>'
-            f'<div class="book-actions" aria-label="{E(b["title"])} seçenekleri">{actions}</div></li>')
+            + f'<span class="book-line">{E(b["line"])}</span></a></li>')
 
 def book_small(b):
     """Seride henüz yayınlanmamış kitap: küçük, ikincil kart."""
@@ -329,11 +318,6 @@ def build_home():
     #kitaplar .kitap-rafi .rozet.is-live {{ background:#e2f2db;color:#205d31 !important; }}
     #kitaplar .kitap-rafi .book {{ display:flex;flex-direction:column; }}
     #kitaplar .kitap-rafi .book-link {{ height:auto;flex:1; }}
-    #kitaplar .kitap-rafi .book-actions {{ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-top:auto;padding-top:.3rem;width:100%; }}
-    #kitaplar .kitap-rafi .book-action {{ display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:.45rem .15rem;border-radius:8px;background:var(--pirinc-acik);color:#15130f;text-decoration:none;font:700 clamp(.72rem,1vw,.9rem)/1.2 var(--sans); }}
-    #kitaplar .kitap-rafi .book-action:hover,#kitaplar .kitap-rafi .book-action:focus-visible {{ background:#677635;color:#fff; }}
-    :root[data-theme="light"] #kitaplar .kitap-rafi .book-action {{ background:#4c5a1d;color:#fff; }}
-    #kitaplar .kitap-rafi .book-action.is-info {{ grid-column:1/-1;background:transparent;border:1px solid var(--pirinc);color:var(--isik); }}
     #kitaplar .kitap-rafi .book-link:hover .rozet {{ transform:translateY(-6px); }}
     #kitaplar .kitap-rafi .book-meta {{ white-space:normal;overflow:visible;text-overflow:clip;min-height:1.15em;margin-top:.7rem;font-size:.72rem;letter-spacing:.09em; }}
     #kitaplar .kitap-rafi .book-title {{ font-size:clamp(1.05rem,1.6vw,1.35rem); }}
