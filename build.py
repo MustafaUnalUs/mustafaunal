@@ -309,7 +309,10 @@ def objektifimden_feature():
 
 def zaman_tunelim_feature():
     try:
-        data = json.loads((ROOT / "static" / "zaman-tunelim" / "data.json").read_text(encoding="utf-8"))
+        path = ROOT / "static" / "zaman-tunelim" / "manifest.json"
+        if not path.exists():
+            path = path.with_name("data.json")
+        data = json.loads(path.read_text(encoding="utf-8"))
         stats = data["stats"]
         count = f'{int(stats["count"]):,}'.replace(",", ".")
         photos = f'{int(stats["photoCount"]):,}'.replace(",", ".")
@@ -666,6 +669,12 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
+    zt_manifest = OUT / "zaman-tunelim" / "manifest.json"
+    zt_page = OUT / "zaman-tunelim" / "index.html"
+    if zt_manifest.exists() and zt_page.exists():
+        import hashlib
+        version = hashlib.sha256(zt_manifest.read_bytes()).hexdigest()[:16]
+        zt_page.write_text(zt_page.read_text(encoding="utf-8").replace("__ZT_MANIFEST_V__", version), encoding="utf-8")
     shutil.copytree(ROOT / "assets", OUT / "assets")
     sw = (ROOT / "static" / "sw.tmpl.js").read_text().replace("__A__", ASSET_V).replace("__V__", "v" + ASSET_V)
     (OUT / "sw.js").write_text(sw)
