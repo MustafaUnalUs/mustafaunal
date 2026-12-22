@@ -239,6 +239,74 @@ def build_selection():
             f'<p class="more-link"><a class="btn" href="/objektifimden/">{E(SOSYAL_ARSIV)}</a> <a class="btn btn-line" href="/#fotograflar">Ana sayfaya dön</a></p></section>')
     return layout(SECKI_PATH, "Objektifimden: Seçki · Mustafa Ünal", body, desc="Mustafa Ünal’ın doğa ve yerel yaşam fotoğraflarından seçki.")
 
+def objektifimden_feature():
+    """Read the current published gallery's own embedded index on every site build."""
+    albums = []
+    try:
+        raw = (ROOT / "static" / "objektifimden" / "index.html").read_text(encoding="utf-8")
+        match = re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', raw, re.S)
+        data = json.loads(match.group(1)) if match else []
+        albums = [a for a in data if isinstance(a, dict) and a.get("key") and int(a.get("count", 0)) > 0]
+    except (OSError, ValueError, TypeError, AttributeError):
+        albums = []
+    # Cover previews are the existing public album covers, not new stock photography.
+    desired = ("denizli-gun-batimlari", "gireniz-olukbasi-bozdag-geyran-catak", "facebook-arsiv-97")
+    selected = [next((a for a in albums if a["key"] == key), None) for key in desired]
+    chosen = [a for a in selected if a]
+    chosen += [a for a in albums if a not in chosen][:3-len(chosen)]
+    pictures = []
+    for a in chosen[:3]:
+        src = a.get("hero", "")
+        if not re.match(r'^(?:data:image/(?:webp|jpeg|png);base64,|/objektifimden/)', src):
+            continue
+        pictures.append((src, a["name"]))
+    if len(pictures) != 3:
+        pictures = [
+            ("/img/photos/photo-18.webp", "Denizli"),
+            ("/img/photos/photo-07.webp", "Acıpayam Yıkıntı Mahallesi"),
+            ("/img/archive-secme/yagmur-duasi-2013.webp", "Kelekçi yağmur duası"),
+        ]
+    def fmt(n):
+        return f"{n:,}".replace(",", ".")
+    if albums:
+        stats = (f'<div class="obj-stat"><span><strong>{fmt(sum(int(a["count"]) for a in albums))}</strong> fotoğraf</span>'
+                 f'<span><strong>{fmt(len(albums))}</strong> albüm</span></div>')
+    else:
+        stats = '<div class="obj-stat"><span><strong>Fotoğraf albümleri</strong></span></div>'
+    gallery = "".join(f'<figure class="obj-frame"><img src="{E(src)}" alt="{E(title)} albümünden" loading="lazy" decoding="async"><figcaption>{E(title)}</figcaption></figure>' for src,title in pictures)
+    css = """<style>
+    .obj-vitrin{max-width:calc(var(--wide) + 2 * var(--gutter));margin:0 auto clamp(1rem,2vw,1.8rem);padding:0 var(--gutter)}
+    .obj-vitrin-link{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(.9rem,2vw,1.5rem);align-items:center;text-decoration:none;color:var(--isik);border:1px solid rgba(188,197,126,.35);border-radius:1rem;padding:clamp(.7rem,1.7vw,1.15rem);background:linear-gradient(115deg,#263c2c,#1a2b21);box-shadow:0 16px 32px -22px #000a;overflow:hidden}
+    .obj-vitrin-link:hover,.obj-vitrin-link:focus-visible{border-color:#b9ca80;outline-offset:3px}
+    .obj-copy{min-width:0;padding:clamp(.3rem,1.2vw,.95rem)}
+    .obj-kicker{margin:0 0 .35rem;color:#c5cf9b;font:600 .75rem/1.35 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+    .obj-heading{margin:.05rem 0 .55rem;font:400 clamp(2.1rem,4.2vw,3.6rem)/1.04 var(--serif);color:#f6ecd6;letter-spacing:0}
+    .obj-stat{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.4rem;margin:.5rem 0;color:#d5dfb8;font:500 .88rem/1.3 var(--sans)}
+    .obj-stat strong{color:#e4edc3;font:700 clamp(1.2rem,2.5vw,1.85rem)/1.1 var(--sans);margin-right:.12rem;font-variant-numeric:tabular-nums}
+    .obj-text{margin:.65rem 0 .8rem;font:400 .98rem/1.5 var(--sans);color:#e0e7d4;max-width:35rem}
+    .obj-open{display:inline-flex;align-items:center;gap:.45rem;border-radius:.55rem;background:#c7d197;color:#15241a;padding:.68rem .95rem;font:700 .9rem/1.3 var(--sans)}
+    .obj-open::after{content:"→";font-size:1.1em}
+    .obj-frames{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:.45rem;aspect-ratio:2.2/1;min-width:0}
+    .obj-frame{position:relative;margin:0;min-width:0;min-height:0;overflow:hidden;border-radius:.4rem;background:#15241a}
+    .obj-frame:first-child{grid-row:span 2}
+    .obj-frame img{display:block;width:100%;height:100%;object-fit:cover}
+    .obj-frame figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000a);color:#fff;padding:.9rem .5rem .4rem;font:600 clamp(.57rem,.85vw,.78rem)/1.22 var(--sans)}
+    :root[data-theme="light"] .obj-vitrin-link{background:linear-gradient(115deg,#f2efe2,#e1e8d4);border-color:#bcc3a1}
+    :root[data-theme="light"] .obj-heading,:root[data-theme="light"] .obj-stat strong{color:#253b27}
+    :root[data-theme="light"] .obj-kicker,:root[data-theme="light"] .obj-stat,:root[data-theme="light"] .obj-text{color:#405443}
+    :root[data-theme="light"] .obj-open{background:#405b32;color:white}
+    @media(max-width:760px){.obj-vitrin-link{grid-template-columns:1fr;gap:.65rem}.obj-frames{aspect-ratio:2.25/1}.obj-heading{font-size:2.15rem}.obj-text{font-size:.9rem;margin:.4rem 0 .65rem}.obj-stat{gap:.35rem 1rem}.obj-stat strong{font-size:1.4rem}.obj-kicker{font-size:.68rem}}
+    </style>"""
+    return (css + '<section class="obj-vitrin" id="objektifimden-vitrin" aria-labelledby="objektifimden-baslik">'
+            '<a class="obj-vitrin-link" href="/objektifimden/"><div class="obj-copy">'
+            '<p class="obj-kicker">2010–2026 · Sosyal medya fotoğraf arşivimden</p>'
+            '<h2 class="obj-heading" id="objektifimden-baslik">Objektifimden</h2>'
+            + stats +
+            '<p class="obj-text">Yıllar boyunca objektifime yansıyan Denizli, Acıpayam, doğa, insanlar, köy yaşamı ve kültürel etkinlikler. Sosyal medyada paylaştığım fotoğraflardan derlenen albümler.</p>'
+            '<span class="obj-open">Albüm arşivimi keşfedin</span></div>'
+            f'<div class="obj-frames">{gallery}</div></a></section>')
+
+
 def build_home():
     h = D["hero"]
     hero_photo = next((p for p in D["photos"] if "photo-18" in p["img"]), D["photos"][0])   # şimşek
@@ -280,7 +348,7 @@ def build_home():
     <p class="hero-roles"><span>Hafıza derleyicisi<i aria-hidden="true">·</i>Doğa fotoğrafçısı</span><span>Çevre savunucusu<i aria-hidden="true">·</i>Yazar</span></p>
     <h1 class="hero-motto">Bir ömür, birçok iz.</h1>
     <p class="hero-lead">Kendi hafızasını ve memleketinin hafızasını yazıya, fotoğrafa ve arşive dönüştürüyor. Kaybolmaya yüz tutmuş sesleri, yüzleri ve yerleri, Acıpayam’dan Denizli’ye, kayda geçiriyor.</p>
-    <p class="hero-actions"><a class="btn" href="#kitaplar">Kitaplarım</a><a class="btn btn-line" href="#fotograflar">Fotoğraflarım</a></p>
+    <p class="hero-actions"><a class="btn" href="#kitaplar">Kitaplarım</a><a class="btn btn-line" href="/objektifimden/">Objektifimden</a></p>
     {books.share_mini()}
   </div>
   <figure class="hero-portrait hero-film" id="tanitim-filmi" aria-label="Mustafa Ünal tanıtım filmi">
@@ -303,6 +371,7 @@ def build_home():
   </figure>
 </section>
 <script src="/assets/site-intro-film.js?v={ASSET_V}" defer></script>
+{objektifimden_feature()}
 
 <section class="salon" id="kitaplar" aria-labelledby="kitaplar-baslik">
   <h2 id="kitaplar-baslik" class="book-section-title">Kitaplar</h2>
@@ -348,7 +417,7 @@ def build_home():
 
 <section class="salon" id="fotograflar" aria-labelledby="fotograflar-baslik">
   {salon_head(2, "fotograflar", "Fotoğraflar", "Yaklaşık 250 bin kareden küçük bir seçki. Bir kareye dokunun; büyür, oklarla gezilir.")}
-  <p class="more-link"><a class="btn" href="/objektifimden/">{E(SOSYAL_ARSIV)}</a></p>
+  <p class="more-link"><a class="btn btn-line" href="/objektifimden/">Tüm Objektifimden albümleri →</a></p>
   <h3 class="row-title"><a href="{SECKI_PATH}">Objektifimden: Seçki</a> <span>{len(photo_rows)} fotoğraf · Doğa ve yerel yaşam</span></h3>
   <ul class="grid3" data-zoom-group aria-label="Objektifimden seçki albümü">{photos}</ul>
   <p class="more-link"><a class="btn btn-line" href="{E(D['photos_link']['href'])}">{E(D['photos_link']['label'])}</a></p>
