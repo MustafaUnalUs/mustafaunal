@@ -155,7 +155,8 @@ def book(b, series=False):
     soon = b.get("soon")
     sub = (f"Kitap {b['no']}" + (f" · {b['tag']}" if b.get("tag") else "")) if series else b["role"]
     act = "Kitabın sayfası" if soon else "Kitabı aç"
-    return (f'<li class="book{" is-soon" if soon else ""}"><a class="book-link" href="{b["path"]}">'
+    anchor = ' id="eski-denizli"' if b["slug"] == "hatirla-ey-denizli" else ""
+    return (f'<li{anchor} class="book{" is-soon" if soon else ""}"><a class="book-link" href="{b["path"]}">'
             f'<span class="spot">{ph("/img/kapak/" + b["slug"] + ".webp?v=" + ASSET_V, b["title"] + " kapağı", "cover", 400, 620)}'
             + ('<span class="rozet">Hazırlanıyor</span>' if soon else "") + '</span>'
             f'<span class="book-meta">{E(sub)}</span><span class="book-title">{E(b["title"])}</span>'
@@ -203,8 +204,7 @@ def build_home():
     h = D["hero"]
     hero_photo = next((p for p in D["photos"] if "photo-18" in p["img"]), D["photos"][0])   # şimşek
     guide = "".join(f'<li><a href="#{a}"><span>{i}</span>{E(t)}</a></li>' for i, (a, t) in enumerate(SALONS, 1))
-    series = "".join(book(b, True) for b in SERIES if not b.get("soon"))
-    series_soon = "".join(book_small(b) for b in SERIES if b.get("soon"))
+    own_books = "".join(book(b, True) for b in SERIES) + "".join(book(b) for b in EDEN)
     others = "".join(book(b) for b in OTHERS)
     photos = "".join(
         f'<li><button type="button" class="photo" data-full="{p["img"]}" data-label="Fotoğraf {i:02d}" aria-label="Fotoğraf {i:02d}: büyüt">'
@@ -275,14 +275,26 @@ def build_home():
   <h2 id="kitaplar-baslik" class="book-section-title">Kitaplar</h2>
   <div class="devam-yer devam-yer-mu" data-devam-yer></div>
   <p class="kit-ust"><a class="btn" href="/kitaplar/icimde-kalan-cocuk/">Seriye <em>İçimde Kalan Çocuk</em> ile başlayın →</a><a class="btn btn-line" href="/yazilar/">Yazı defteri</a></p>
-  <h3 class="row-title">US’lu Anlatılar <span>Altı kitaplık seri · <a href="/uslu-anlatilar/">Okuma sırası ve seri hakkında</a></span></h3>
-  <ol class="shelf is-series">{series}</ol>
-  <p class="seri-alt">Hazırlanan kitaplar <span>Yayınlandıkça yukarıdaki rafa geçecek</span></p>
-  <ol class="raf-kucuk" start="4">{series_soon}</ol>
-  <h3 class="row-title" id="eski-denizli">Eski Denizli <span>Hazırlanan iki yayın · <a href="https://eskidenizli.com/kitaplik/" rel="noopener">eskidenizli.com</a></span></h3>
-  <ul class="shelf">{"".join(book(b) for b in EDEN)}</ul>
-  <h3 class="row-title">Editörlüğünü yaptığım kitaplar <span>Başka yazarların eserleri</span></h3>
-  <ul class="shelf">{others}</ul>
+  <style>
+    #kitaplar .kitap-rafi {{ grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.1vw,1.8rem);align-items:stretch; }}
+    #kitaplar .kitap-rafi .book {{ min-width:0; }}
+    #kitaplar .kitap-rafi .book .spot {{ padding:.8rem .65rem 1rem; }}
+    #kitaplar .kitap-rafi .book .cover {{ display:block;width:100%;aspect-ratio:400/620;object-fit:contain; }}
+    #kitaplar .kitap-rafi .book.is-soon .cover {{ filter:none; }}
+    #kitaplar .kitap-rafi .rozet {{ position:absolute;left:.65rem;top:.8rem;bottom:auto;transform:none;max-width:calc(100% - 1.3rem);white-space:normal;letter-spacing:.05em;font-size:clamp(.58rem,1vw,.76rem);padding:.48rem .6rem;border-radius:0 0 5px 0;background:#883a28;color:#fff !important;text-align:left; }}
+    #kitaplar .kitap-rafi .book-link:hover .rozet {{ transform:translateY(-6px); }}
+    #kitaplar .kitap-rafi .book-meta {{ white-space:normal;overflow:visible;text-overflow:clip;min-height:1.15em;margin-top:.7rem;font-size:.72rem;letter-spacing:.09em; }}
+    #kitaplar .kitap-rafi .book-title {{ font-size:clamp(1.05rem,1.6vw,1.35rem); }}
+    #kitaplar .kitap-rafi .book-line {{ font-size:.9rem;line-height:1.45;margin-bottom:.5rem; }}
+    #kitaplar .kitap-rafi .book-act {{ font-size:.8rem;padding:.55rem .7rem; }}
+    #kitaplar .kitap-rafi #eski-denizli {{ scroll-margin-top:6rem; }}
+    #kitaplar .kitap-rafi + .row-title {{ margin-top:2rem; }}
+    @media(max-width:760px) {{ #kitaplar .kitap-rafi {{ grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem .8rem; }} #kitaplar .kitap-rafi .book .spot {{ padding:.55rem .35rem .8rem; }} #kitaplar .kitap-rafi .rozet {{ left:.35rem;top:.55rem;max-width:calc(100% - .7rem); }} #kitaplar .kitap-rafi .book-line {{ font-size:.84rem; }} }}
+  </style>
+  <h3 class="row-title">Kitaplarım <span>8 kitap · <a href="/uslu-anlatilar/">US’lu Anlatılar serisi</a></span></h3>
+  <ol class="shelf kitap-rafi" aria-label="Mustafa Ünal’ın sekiz kitabı">{own_books}</ol>
+  <h3 class="row-title">Editörlüğünü yaptığım kitaplar</h3>
+  <ul class="shelf kitap-rafi" aria-label="Editörlüğünü yaptığım kitaplar">{others}</ul>
   <h3 class="row-title" id="yazilar">Yazı defteri <span>Kitap dışındaki kısa yazılar</span></h3>
   <ul class="yz-list yz-ana">{"".join(f'<li><a href="/yazilar/{y["slug"]}/"><span class="yz-t">{E(y["date"])}</span><b>{E(y["title"])}</b><span>{E(y["ozet"])}</span></a></li>' for y in YAZILAR[:3])}</ul>
   <p class="more-link"><a href="/yazilar/">Bütün yazılar</a></p>
