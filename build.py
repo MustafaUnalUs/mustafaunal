@@ -592,7 +592,7 @@ def write_search_index():
         rel = "/" + str(f.parent.relative_to(OUT)).replace("\\", "/")
         rel = "/" if rel == "/." else rel + "/"
         t = f.read_text(encoding="utf-8")
-        if 'http-equiv="refresh"' in t or rel.endswith("/pdf/") or rel == "/ara/":
+        if 'http-equiv="refresh"' in t or rel.endswith("/pdf/") or rel in {"/ara/", "/album-yonetimi/"}:
             continue
         if rel == "/":
             for m in re.finditer(r'<section[^>]*\bid="([^"]+)"[^>]*>(.*?)</section>', t, re.S):
@@ -669,6 +669,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
+    import album_admin
+    album_admin.write_overlay(OUT, ROOT / "data" / "album-yonetim-istekleri")
     zt_manifest = OUT / "zaman-tunelim" / "manifest.json"
     zt_page = OUT / "zaman-tunelim" / "index.html"
     if zt_manifest.exists() and zt_page.exists():
@@ -704,3 +706,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
