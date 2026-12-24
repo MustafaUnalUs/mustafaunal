@@ -80,11 +80,9 @@ BOOKS = [
      "role": "Yayına hazırlık", "intro": PAGES["kelekcide-yasamak"]["intro"], "audio": PAGES["kelekcide-yasamak"]["audio_full"],
      "quote": PAGES["kelekcide-yasamak"]["quote"]},
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "subtitle": "Denizli üzerine araştırma dosyaları", "author": "Mustafa Ünal",
-     "by": "Yayına hazırlayan: Mustafa Ünal", "role": "Eski Denizli · Araştırma kitabı", "soon": True,
-     "status": "Eski Denizli araştırma dosyalarından hazırlanıyor",
-     "note": "Yeni belgeler bulundukça büyüyecek; yayımlandığında burada okunabilecek, PDF olarak indirilebilecek.",
-     "intro": "Kaleiçi’nden Goca Mektep’e, yazlık sinemalardan Çürüksu Vadisi’nin antik kentlerine uzanan Eski Denizli araştırma dosyaları bu kitapta bir araya geliyor. Fotoğraflar, gazete kupürleri ve tanıklıklar kaynaklarıyla yan yana duruyor.",
-     "ext": [("Kitap hakkında", "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli"), ("Araştırma dosyaları", "https://eskidenizli.com/arastirma/")]},
+     "by": "Yayına hazırlayan: Mustafa Ünal", "role": "Eski Denizli · Araştırma kitabı", "external_release": True,
+     "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 25 bölüm, 721 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı.",
+     "ext": [("Çevrimiçi oku", "https://eskidenizli.com/api/kitap-hatirla"), ("Web PDF indir (88 MB)", "https://github.com/MustafaUnalUs/eskidenizli/releases/download/hatirla-ey-denizli-2026-12-24/hatirla-ey-denizli-web.pdf"), ("Tam kalite PDF indir (120 MB)", "https://github.com/MustafaUnalUs/eskidenizli/releases/download/hatirla-ey-denizli-2026-12-24/hatirla-ey-denizli-tam-kalite.pdf")]},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli", "subtitle": "Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "by": "Derleyen: Mustafa Ünal", "role": "Eski Denizli · Fotoğraf albümü", "soon": True,
      "status": "Albüm hazırlanıyor", "note": "Ücretsiz dağıtılacak; satılmayacak.",
@@ -95,7 +93,7 @@ SERIES = [b for b in BOOKS if b.get("seri")]
 for b in BOOKS:
     b["base"] = f"/kitaplar/{b['slug']}/"
     b["cover"] = f"/img/kapak/{b['slug']}.webp?v=6"
-    if not b.get("soon"):
+    if not b.get("soon") and not b.get("external_release"):
         b["data"] = J(f"kitaplar/{b['slug']}.json")
         b["pdf"] = f"/indir/{b['slug']}.pdf"
         b["pdf_size"] = (ROOT / "static" / "indir" / f"{b['slug']}.pdf").stat().st_size
@@ -164,6 +162,10 @@ def render_blocks(blocks, slug):
 
 
 def covers(b):
+    if b.get("external_release"):
+        front = "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224"
+        back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka.webp?v=20261224"
+        return f'<figure class="bk-covers"><a href="{front}"><img src="{front}" alt="Ön kapak" width="1029" height="1600"><span>Ön kapak</span></a><a href="{back}"><img src="{back}" alt="Arka kapak" width="1029" height="1600"><span>Arka kapak</span></a><figcaption>Kapak fotoğrafı: Lise Caddesi, 1965–1966 · Türkay Arkadaş arşivi.</figcaption></figure>'
     items = ""
     for side, label in (("", "Ön kapak"), ("-arka", "Arka kapak")):
         items += (f'<button type="button" class="zoom" data-full="/img/kapak/{b["slug"]}{side}-buyuk.webp?v=6" '
@@ -239,7 +241,12 @@ def build_book(b, layout):
     by = E(b["by"]) if b.get("by") else E(b["author"]) + (f" · Editör: {E(b['editor'])}" if b.get("editor") else "")
     kicker = f"US’lu Anlatılar · {b['seri']}" if b.get("seri") else b.get("role", "")
     sub = f'<p class="bk-sub">{E(b["subtitle"])}</p>' if b.get("subtitle") else ""
-    if b.get("soon"):
+    if b.get("external_release"):
+        facts = '<p class="bk-status" style="color:#237a42"><b>YAYINDA</b> · 25 bölüm · 721 sayfa · Ücretsiz</p>'
+        actions = '<div class="bk-actions ba-n2">' + "".join(
+            f'<a class="ba{" ba-main" if i == 0 else ""}" href="{E(u)}" rel="noopener"><span>{E(label)}</span></a>' for i,(label,u) in enumerate(b["ext"])) + '</div>'
+        body_main = '<section class="bk-panel" style="max-width:48rem;margin:2rem auto"><h2>Kitabın 30 saniyelik tanıtımı</h2><video controls playsinline preload="metadata" width="1280" height="720" style="max-width:100%;height:auto" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4"></video><p><a href="https://eskidenizli.com/arastirma/">Eski Denizli araştırma dosyaları</a></p></section>'
+    elif b.get("soon"):
         facts = ""
         actions = f'<p class="bk-status"><b>Henüz yayında değil.</b> {E(b["status"])}. {E(b.get("note") or "Yayımlandığında burada okunabilecek, PDF olarak indirilebilecek.")}</p>'
         if b.get("ext"):
@@ -376,7 +383,7 @@ def build_all(write_raw, layout):
     for b in BOOKS:
         write(b["base"], build_book(b, layout))
         n += 1
-        if b.get("soon"):
+        if b.get("soon") or b.get("external_release"):
             continue
         write(b["base"] + "pdf/", build_pdf(b, layout))
         n += 1

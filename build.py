@@ -43,8 +43,8 @@ OTHERS = [
     {"slug": "kelekcide-yasamak", "title": "Kelekçi’de Yaşamak", "role": "Hatıra kitabı", "who": [("Yazar", "Dr. Oktar Öner"), ("Yayına hazırlayan", "Mustafa Ünal")],
      "path": "/kitaplar/kelekcide-yasamak/", "line": "El yazmaları, mektuplar ve radyo kayıtlarıyla bir Kelekçi hafızası."},]
 EDEN = [
-    {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "role": "Araştırma kitabı", "soon": True, "who": [("Yayına hazırlayan", "Mustafa Ünal")],
-     "path": "/kitaplar/hatirla-ey-denizli/", "line": "Eski Denizli araştırma dosyaları; fotoğraf, belge ve tanıklıklarla."},
+    {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "role": "Araştırma kitabı", "soon": False, "cover_url": "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224", "who": [("Yayına hazırlayan", "Mustafa Ünal")],
+     "path": "/kitaplar/hatirla-ey-denizli/", "line": "25 bölüm, 721 sayfa. Eski Denizli’nin ortak hafızası ücretsiz dijital kitap."},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "role": "Fotoğraf albümü", "soon": True, "who": [("Derleyen", "Mustafa Ünal")],
      "path": "/kitaplar/eski-denizli-ortak-hafiza/", "line": "Eski Denizli arşivinden 237 fotoğraf ve belgeyle Denizli’nin albümü."},
 ]
@@ -157,7 +157,7 @@ def book(b, series=False):
     anchor = ' id="eski-denizli"' if b["slug"] == "hatirla-ey-denizli" else ""
     badge = '<span class="rozet">Hazırlanıyor</span>' if soon else '<span class="rozet is-live">Yayında</span>'
     return (f'<li{anchor} class="book{" is-soon" if soon else ""}"><a class="book-link" href="{b["path"]}">'
-            f'<span class="spot">{ph("/img/kapak/" + b["slug"] + ".webp?v=" + ASSET_V, b["title"] + " kapağı", "cover", 400, 620)}'
+            f'<span class="spot">{ph(b.get("cover_url") or "/img/kapak/" + b["slug"] + ".webp?v=" + ASSET_V, b["title"] + " kapağı", "cover", 400, 620)}'
             + badge + '</span>'
             f'<span class="book-meta">{E(sub)}</span><span class="book-title">{E(b["title"])}</span>'
             + "".join(f'<span class="book-who"><small>{E(r)}</small> {E(n)}</span>' for r, n in b.get("who", []))
