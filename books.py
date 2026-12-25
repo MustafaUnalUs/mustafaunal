@@ -83,8 +83,8 @@ BOOKS = [
      "quote": PAGES["kelekcide-yasamak"]["quote"]},
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "subtitle": "Denizli üzerine araştırma dosyaları", "author": "Mustafa Ünal",
      "by": "Yayına hazırlayan: Mustafa Ünal", "role": "Eski Denizli · Araştırma kitabı", "external_release": True,
-     "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 25 bölüm, 721 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı.",
-     "ext": [("Çevrimiçi oku", "/api/kitap-hatirla"), ("Web PDF indir (88 MB)", "/api/kitap-hatirla?download=web"), ("Tam kalite PDF indir (120 MB)", "/api/kitap-hatirla?download=full")]},
+     "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 25 bölüm, 722 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı. Son güncelleme: 25 Aralık 2026 (Sağlık Yurdu).",
+     "ext": [("Çevrimiçi oku", "/api/kitap-hatirla?v=20261225"), ("Web PDF indir (90 MB)", "/api/kitap-hatirla?download=web&v=20261225"), ("Tam kalite PDF indir (120 MB)", "/api/kitap-hatirla?download=full&v=20261225")]},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli", "subtitle": "Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "by": "Derleyen: Mustafa Ünal", "role": "Eski Denizli · Fotoğraf albümü", "soon": True,
      "status": "Albüm hazırlanıyor", "note": "Ücretsiz dağıtılacak; satılmayacak.",
@@ -244,7 +244,7 @@ def build_book(b, layout):
     kicker = f"US’lu Anlatılar · {b['seri']}" if b.get("seri") else b.get("role", "")
     sub = f'<p class="bk-sub">{E(b["subtitle"])}</p>' if b.get("subtitle") else ""
     if b.get("external_release"):
-        facts = '<p class="bk-status" style="color:#237a42"><b>YAYINDA</b> · 25 bölüm · 721 sayfa · Ücretsiz</p>'
+        facts = '<p class="bk-status" style="color:#237a42"><b>YAYINDA</b> · 25 bölüm · 722 sayfa · Ücretsiz</p>'
         actions = '<div class="bk-actions ba-n2">' + "".join(
             f'<a class="ba{" ba-main" if i == 0 else ""}" href="{E(u)}" rel="noopener"><span>{E(label)}</span></a>' for i,(label,u) in enumerate(b["ext"])) + '</div>'
         body_main = '<section class="bk-panel" style="max-width:48rem;margin:2rem auto"><h2>Kitabın 30 saniyelik tanıtımı</h2><video controls playsinline preload="metadata" width="1280" height="720" style="max-width:100%;height:auto" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4"></video><p><a href="https://eskidenizli.com/arastirma/">Eski Denizli araştırma dosyaları</a></p></section>'

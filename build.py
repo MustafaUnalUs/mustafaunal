@@ -44,7 +44,7 @@ OTHERS = [
      "path": "/kitaplar/kelekcide-yasamak/", "line": "El yazmaları, mektuplar ve radyo kayıtlarıyla bir Kelekçi hafızası."},]
 EDEN = [
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "role": "Araştırma kitabı", "soon": False, "cover_url": "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224", "who": [("Yayına hazırlayan", "Mustafa Ünal")],
-     "path": "/kitaplar/hatirla-ey-denizli/", "line": "25 bölüm, 721 sayfa. Eski Denizli’nin ortak hafızası ücretsiz dijital kitap."},
+     "path": "/kitaplar/hatirla-ey-denizli/", "line": "25 bölüm, 722 sayfa. Eski Denizli’nin ortak hafızası ücretsiz dijital kitap."},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "role": "Fotoğraf albümü", "soon": True, "who": [("Derleyen", "Mustafa Ünal")],
      "path": "/kitaplar/eski-denizli-ortak-hafiza/", "line": "Eski Denizli arşivinden 237 fotoğraf ve belgeyle Denizli’nin albümü."},
 ]
@@ -427,7 +427,7 @@ def build_home():
     @media(max-width:760px) {{ #kitaplar .kitap-rafi {{ grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem .8rem; }} #kitaplar .kitap-rafi .book .spot {{ padding:.55rem .35rem .8rem; }} #kitaplar .kitap-rafi .rozet {{ left:.35rem;top:.55rem;max-width:calc(100% - .7rem); }} #kitaplar .kitap-rafi .book-line {{ font-size:.84rem; }} }}
   </style>
   <section class="bk-panel" id="hatirla-ey-denizli-tanitim" aria-labelledby="hatirla-film-baslik" style="max-width:740px;margin:1.2rem 0 1.8rem;padding:1rem 0">
-    <p style="color:#27834e;font-weight:700;margin:0 0 .4rem">YAYINDA · 25 bölüm · 721 sayfa</p>
+    <p style="color:#27834e;font-weight:700;margin:0 0 .4rem">YAYINDA · 25 bölüm · 722 sayfa</p>
     <h3 id="hatirla-film-baslik" style="margin:0 0 .65rem">Hatırla Ey Denizli · Kitap tanıtımı</h3>
     <video controls playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto;background:#171b1c;border-radius:.4rem" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" aria-label="Hatırla Ey Denizli sesli tanıtım videosu"><source src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video>
     <p style="margin:.65rem 0"><a href="/kitaplar/hatirla-ey-denizli/">Kitabı oku ve indir →</a></p>
