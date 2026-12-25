@@ -35,6 +35,8 @@ def minutes(words):
 
 def tr_title(s):
     s = plain(s)
+    if s in ("OPPSS! REPAIR", "NUH_BACKUP.ZIP"):
+        return s
     if s.upper() != s:
         return s
     small = {"VE", "İLE", "DE", "DA", "Mİ", "MI", "MU", "MÜ", "Kİ", "YA"}
@@ -279,7 +281,7 @@ def build_book(b, layout):
                     f'<span class="toc-t">{E(tr_title(t["title"]))}</span><span class="toc-m">{int(t["planned_duration_seconds"]) // 60}:'
                     f'{int(t["planned_duration_seconds"]) % 60:02d}</span></a></li>' for t in b["tracks"]) + "</ol>"
             side.append(f'<section class="bk-panel" id="dinle"><h2>Sesli kitap</h2>'
-                        f'<p class="muted">Kayıt kitabın ilk yayımlanan sürümünden hazırlandı; metindeki son düzeltmeler kayda yansımamış olabilir.</p>'
+                        f'<p class="muted">{"Bu ses kaydı önceki sürüme aittir (48:01). PDF ve çevrimiçi okuma metni 25 Aralık 2026 tarihinde güncellendi. Yeni ses kaydı hazırlanacak." if b["slug"] == "uslu-dusler" else "Kayıt kitabın ilk yayımlanan sürümünden hazırlandı; metindeki son düzeltmeler kayda yansımamış olabilir."}</p>'
                         f'<audio controls preload="none" src="{E(b["audio"])}"></audio>{tracks}</section>')
         body_main = (f'<div class="bk-body"><section class="bk-toc" id="icindekiler"><h2>İçindekiler</h2>{toc(b)}</section>'
                      f'<aside class="bk-side">{"".join(side)}</aside></div>')
@@ -336,7 +338,7 @@ def listen_box(book, title):
     src, sec = t
     return (f'<figure class="dinle-kutu"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/>'
             f'<rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>'
-            f'<span>Bu bölümü dinleyin</span><small>{sec // 60}:{sec % 60:02d} · sesli kitap</small></figcaption>'
+            f'<span>{"Önceki sürümün ses kaydı" if book["slug"] == "uslu-dusler" else "Bu bölümü dinleyin"}</span><small>{sec // 60}:{sec % 60:02d} · {"önceki sürüm" if book["slug"] == "uslu-dusler" else "sesli kitap"}</small></figcaption>'
             f'<audio controls preload="none" src="{html.escape(src)}"{extra}></audio></figure>')
 
 def build_chapter(b, i, layout):
