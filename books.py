@@ -166,7 +166,7 @@ def render_blocks(blocks, slug):
 def covers(b):
     if b.get("external_release"):
         front = "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224"
-        back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka.webp?v=20261226"
+        back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka-20261226.webp"
         return f'<figure class="bk-covers"><a href="{front}"><img src="{front}" alt="Ön kapak" width="1029" height="1600"><span>Ön kapak</span></a><a href="{back}"><img src="{back}" alt="Arka kapak" width="1029" height="1600"><span>Arka kapak</span></a><figcaption>Kapak fotoğrafı: Lise Caddesi, 1965–1966 · Türkay Arkadaş arşivi.</figcaption></figure>'
     items = ""
     for side, label in (("", "Ön kapak"), ("-arka", "Arka kapak")):
