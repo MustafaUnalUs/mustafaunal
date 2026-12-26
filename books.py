@@ -83,8 +83,8 @@ BOOKS = [
      "quote": PAGES["kelekcide-yasamak"]["quote"]},
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "subtitle": "Denizli üzerine araştırma dosyaları", "author": "Mustafa Ünal",
      "by": "Yayına hazırlayan: Mustafa Ünal", "role": "Eski Denizli · Araştırma kitabı", "external_release": True,
-     "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 25 bölüm, 725 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı. Son güncelleme: 25 Aralık 2026 (Sağlık Yurdu).",
-     "ext": [("Çevrimiçi oku", "/api/kitap-hatirla?v=20261225r2"), ("Web PDF indir (90 MB)", "/api/kitap-hatirla?download=web&v=20261225r2"), ("Tam kalite PDF indir (121 MB)", "/api/kitap-hatirla?download=full&v=20261225r2")]},
+     "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 25 bölüm, 527 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı. Son güncelleme: 26 Aralık 2026 (17 × 24 cm boyutunda yeni mizanpaj, metin ve görsel düzeni, dizinler ve arka kapak). İlk basılı baskıya kadar canlı dijital kitap olarak güncellenmeye devam edecektir.",
+     "ext": [("Çevrimiçi oku", "/api/kitap-hatirla?v=20261226"), ("Web PDF indir (90 MB)", "/api/kitap-hatirla?download=web&v=20261226"), ("Tam kalite PDF indir (117 MB)", "/api/kitap-hatirla?download=full&v=20261226")]},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli", "subtitle": "Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "by": "Derleyen: Mustafa Ünal", "role": "Eski Denizli · Fotoğraf albümü", "soon": True,
      "status": "Albüm hazırlanıyor", "note": "Ücretsiz dağıtılacak; satılmayacak.",
@@ -166,7 +166,7 @@ def render_blocks(blocks, slug):
 def covers(b):
     if b.get("external_release"):
         front = "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224"
-        back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka.webp?v=20261224"
+        back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka.webp?v=20261226"
         return f'<figure class="bk-covers"><a href="{front}"><img src="{front}" alt="Ön kapak" width="1029" height="1600"><span>Ön kapak</span></a><a href="{back}"><img src="{back}" alt="Arka kapak" width="1029" height="1600"><span>Arka kapak</span></a><figcaption>Kapak fotoğrafı: Lise Caddesi, 1965–1966 · Türkay Arkadaş arşivi.</figcaption></figure>'
     items = ""
     for side, label in (("", "Ön kapak"), ("-arka", "Arka kapak")):
@@ -244,10 +244,10 @@ def build_book(b, layout):
     kicker = f"US’lu Anlatılar · {b['seri']}" if b.get("seri") else b.get("role", "")
     sub = f'<p class="bk-sub">{E(b["subtitle"])}</p>' if b.get("subtitle") else ""
     if b.get("external_release"):
-        facts = '<p class="bk-status" style="color:#237a42"><b>YAYINDA</b> · 25 bölüm · 725 sayfa · Ücretsiz</p>'
+        facts = '<p class="bk-status" style="color:#237a42"><b>YAYINDA</b> · 25 bölüm · 527 sayfa · 17 × 24 cm · Ücretsiz</p>'
         actions = '<div class="bk-actions ba-n2">' + "".join(
             f'<a class="ba{" ba-main" if i == 0 else ""}" href="{E(u)}" rel="noopener"><span>{E(label)}</span></a>' for i,(label,u) in enumerate(b["ext"])) + '</div>'
-        body_main = '<section class="bk-panel" style="max-width:48rem;margin:2rem auto"><h2>Kitabın 30 saniyelik tanıtımı</h2><video controls playsinline preload="metadata" width="1280" height="720" style="max-width:100%;height:auto" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4"></video><p><a href="https://eskidenizli.com/arastirma/">Eski Denizli araştırma dosyaları</a></p></section>'
+        body_main = '<section class="bk-panel" style="max-width:48rem;margin:2rem auto"><h2>Kitabın 30 saniyelik tanıtımı</h2><video controls playsinline preload="metadata" width="1280" height="720" style="max-width:100%;height:auto" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4"></video><p><a href="https://eskidenizli.com/arastirma/">Eski Denizli araştırma dosyaları</a></p></section><section class="bk-panel" style="max-width:48rem;margin:2rem auto"><h2>Canlı dijital kitap · Sürüm geçmişi</h2><p>İlk basılı baskıya kadar yeni belgeler, fotoğraflar ve bilgilerle güncellenecektir. İçerik ve mizanpaj değiştikçe sayfa sayısı artabilir veya azalabilir.</p><ul><li>24.12.2026 · 721 sayfa · İlk dijital yayın</li><li>25.12.2026 · 725 sayfa · Sağlık Yurdu araştırması ve dizinler</li><li><b>26.12.2026 · 527 sayfa</b> · Yeni mizanpaj, metin ve görsel düzeni; dizinler ve arka kapak</li></ul></section>'
     elif b.get("soon"):
         facts = ""
         actions = f'<p class="bk-status"><b>Henüz yayında değil.</b> {E(b["status"])}. {E(b.get("note") or "Yayımlandığında burada okunabilecek, PDF olarak indirilebilecek.")}</p>'
