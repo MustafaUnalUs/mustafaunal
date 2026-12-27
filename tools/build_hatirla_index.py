@@ -26,7 +26,16 @@ for i,pg in enumerate(doc,1):
  # Join hyphenated line wraps conservatively; preserve other punctuation, including archival reference numbers.
  raw=re.sub(r'(?<=[^\W\d_])-\s*\n\s*(?=[a-zçğıöşü])','',raw,flags=re.UNICODE)
  clean=re.sub(r'\s+',' ',raw).strip()
- pages.append([i,section,clean])
+ display=[]
+ for block in pg.get_text("blocks"):
+  if len(block)<7 or block[6]!=0: continue
+  tx=unicodedata.normalize("NFC",block[4]).replace("\xa0"," ").replace("\u00ad","").strip()
+  tx=re.sub(r'(?<=[^\W\d_])-\s*\n\s*(?=[a-zçğıöşü])','',tx,flags=re.UNICODE)
+  tx=re.sub(r"\s+"," ",tx).strip()
+  if not tx or tx=="HATIRLA EY DENİZLİ" or tx==str(i):continue
+  if tx==sections[section]['title'] and i!=sections[section]['page']:continue
+  display.append(tx)
+ pages.append([i,section,clean,display])
 out={'version':a.version,'date':a.date,'pages':len(doc),'pdfSha256':hashlib.sha256(a.pdf.read_bytes()).hexdigest(),'sections':sections,'entries':pages}
 a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print(json.dumps({'pages':len(doc),'textPages':sum(bool(e[2]) for e in pages),'sections':len(sections),'bytes':a.out.stat().st_size,'sha':out['pdfSha256']},ensure_ascii=False))

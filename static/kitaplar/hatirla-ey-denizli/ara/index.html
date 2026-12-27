@@ -7,9 +7,9 @@
 <meta name="description" content="Hatırla Ey Denizli'nin bütün sayfalarında kişi, yer, konu, tarih ve arşiv numarası arayın. İlgili kitap sayfasını doğrudan açın.">
 <link rel="icon" href="/img/favicon.svg?v=5">
 <link rel="canonical" href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/ara/">
-<link rel="stylesheet" href="./arama.css">
+<link rel="stylesheet" href="./arama.css?v=2">
 <title>Kitapta ara · Hatırla Ey Denizli · Mustafa Ünal</title>
-<script src="./arama.js" defer></script>
+<script src="./arama.js?v=2" defer></script>
 </head>
 <body>
 <header class="site-head"><a class="brand" href="/">MUSTAFA ÜNAL</a><a class="back" href="/kitaplar/hatirla-ey-denizli/">← Kitaba dön</a></header>
@@ -29,12 +29,13 @@
 <div class="examples">Örnekler: <button type="button" data-example="Karahöyük">Karahöyük</button><button type="button" data-example="Sağlık Yurdu">Sağlık Yurdu</button><button type="button" data-example="Selahattin Yılmazlı">Selahattin Yılmazlı</button><button type="button" data-example="1135">1135</button></div>
 <p class="hint">Türkçe karakterler ve büyük/küçük harf fark etmez. Bir sözcük ya da tam bir ifade arayabilirsiniz. Sonuçlar metin, fotoğraf altyazıları, kaynaklar ve dizinlerden gelir.</p>
 </section>
-<section class="reader" id="sayfa" hidden aria-label="Kitap sayfası okuyucu">
+<section class="reader" id="sayfa" hidden aria-label="Kitap sayfası metni">
 <div class="reader-head"><h2 id="readerTitle">Kitap sayfası</h2><button id="closeReader" type="button" class="quiet">Kapat</button></div>
 <div class="reader-nav"><button type="button" id="prevPage" aria-label="Önceki sayfa">← Önceki</button><form id="jump"><label class="sr" for="pageInput">Sayfa numarası</label><input type="number" min="1" id="pageInput" required><button>Git</button></form><button type="button" id="nextPage" aria-label="Sonraki sayfa">Sonraki →</button></div>
-<p id="readerStatus" role="status">Sayfa yükleniyor…</p>
-<div class="canvas-wrap"><canvas id="pdfCanvas" aria-label="Kitap sayfası"></canvas></div>
-<p><a id="openPdf" target="_blank" rel="noopener">PDF’de aç ↗</a></p>
+<p id="readerStatus" role="status"></p>
+<p class="hint">Arama için çıkarılmış sayfa metni. Fotoğraflar ve özgün sayfa düzeni için PDF’yi açın.</p>
+<p><a id="openPdf" target="_blank" rel="noopener" class="original">Orijinal PDF’de bu sayfayı aç ↗</a></p>
+<div class="page-text" id="pageText" tabindex="0" aria-label="Sayfanın metni"></div>
 </section>
 <section id="results-section" aria-label="Arama sonuçları">
 <div class="result-head"><h2>Arama sonuçları</h2><p id="status" role="status">Arama yaparak başlayın.</p></div>
