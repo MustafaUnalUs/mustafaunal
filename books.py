@@ -84,7 +84,7 @@ BOOKS = [
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "subtitle": "Denizli üzerine araştırma dosyaları", "author": "Mustafa Ünal",
      "by": "Yayına hazırlayan: Mustafa Ünal", "role": "Eski Denizli · Araştırma kitabı", "external_release": True,
      "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 28 bölüm, 688 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı. Son güncelleme: 27 Aralık 2026 (17 × 24 cm; özgün görsel seçkisi, yeni araştırmalar, önsöz, sonsöz, teşekkür ve dört dizin). İlk basılı baskıya kadar canlı dijital kitap olarak güncellenmeye devam edecektir.",
-     "ext": [("Çevrimiçi oku", "/api/kitap-hatirla?v=20261227-688"), ("Web PDF indir (63 MB)", "/api/kitap-hatirla?download=web&v=20261227-688"), ("Tam kalite PDF indir (146 MB)", "/api/kitap-hatirla?download=full&v=20261227-688")]},
+     "ext": [("Çevrimiçi oku", "/api/kitap-hatirla?v=20261227-688"), ("Kitabın tamamında ara", "/kitaplar/hatirla-ey-denizli/ara/"), ("Web PDF indir (63 MB)", "/api/kitap-hatirla?download=web&v=20261227-688"), ("Tam kalite PDF indir (146 MB)", "/api/kitap-hatirla?download=full&v=20261227-688")]},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli", "subtitle": "Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "by": "Derleyen: Mustafa Ünal", "role": "Eski Denizli · Fotoğraf albümü", "soon": True,
      "status": "Albüm hazırlanıyor", "note": "Ücretsiz dağıtılacak; satılmayacak.",

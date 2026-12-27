@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf8f1">
+<meta name="description" content="Hatırla Ey Denizli'nin bütün sayfalarında kişi, yer, konu, tarih ve arşiv numarası arayın. İlgili kitap sayfasını doğrudan açın.">
+<link rel="icon" href="/img/favicon.svg?v=5">
+<link rel="canonical" href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/ara/">
+<link rel="stylesheet" href="./arama.css">
+<title>Kitapta ara · Hatırla Ey Denizli · Mustafa Ünal</title>
+<script src="./arama.js" defer></script>
+</head>
+<body>
+<header class="site-head"><a class="brand" href="/">MUSTAFA ÜNAL</a><a class="back" href="/kitaplar/hatirla-ey-denizli/">← Kitaba dön</a></header>
+<main id="icerik">
+<div class="intro">
+<div class="eyebrow">ESKİ DENİZLİ · DİJİTAL KİTAP</div>
+<h1>Hatırla Ey Denizli</h1>
+<p class="lead">Kitabın tamamında ara</p>
+<p class="detail" id="edition" aria-live="polite">Arama dizini yükleniyor…</p>
+</div>
+<section class="panel" aria-label="Kitap araması">
+<form id="searchform">
+<label for="q">Kişi, yer, konu, tarih veya fotoğraf numarası</label>
+<div class="query"><input type="search" id="q" name="q" placeholder="Örn. Karahöyük, Selahattin Yılmazlı…" autocomplete="off" spellcheck="false" required maxlength="160"><button type="submit">Ara</button></div>
+<div class="filters"><label>Arama biçimi<select id="mode"><option value="all">Tüm kelimeler</option><option value="phrase">Tam ifade</option></select></label><label>Bölüm<select id="section"><option value="">Tüm kitap</option></select></label><label>Sıralama<select id="sort"><option value="relevance">İlgililik</option><option value="page">Sayfa sırası</option></select></label></div>
+</form>
+<div class="examples">Örnekler: <button type="button" data-example="Karahöyük">Karahöyük</button><button type="button" data-example="Sağlık Yurdu">Sağlık Yurdu</button><button type="button" data-example="Selahattin Yılmazlı">Selahattin Yılmazlı</button><button type="button" data-example="1135">1135</button></div>
+<p class="hint">Türkçe karakterler ve büyük/küçük harf fark etmez. Bir sözcük ya da tam bir ifade arayabilirsiniz. Sonuçlar metin, fotoğraf altyazıları, kaynaklar ve dizinlerden gelir.</p>
+</section>
+<section class="reader" id="sayfa" hidden aria-label="Kitap sayfası okuyucu">
+<div class="reader-head"><h2 id="readerTitle">Kitap sayfası</h2><button id="closeReader" type="button" class="quiet">Kapat</button></div>
+<div class="reader-nav"><button type="button" id="prevPage" aria-label="Önceki sayfa">← Önceki</button><form id="jump"><label class="sr" for="pageInput">Sayfa numarası</label><input type="number" min="1" id="pageInput" required><button>Git</button></form><button type="button" id="nextPage" aria-label="Sonraki sayfa">Sonraki →</button></div>
+<p id="readerStatus" role="status">Sayfa yükleniyor…</p>
+<div class="canvas-wrap"><canvas id="pdfCanvas" aria-label="Kitap sayfası"></canvas></div>
+<p><a id="openPdf" target="_blank" rel="noopener">PDF’de aç ↗</a></p>
+</section>
+<section id="results-section" aria-label="Arama sonuçları">
+<div class="result-head"><h2>Arama sonuçları</h2><p id="status" role="status">Arama yaparak başlayın.</p></div>
+<div id="results"></div><button type="button" id="more" hidden>Daha fazla sonuç göster</button>
+</section>
+<noscript>Bu arama sistemi JavaScript gerektirir. <a href="/kitaplar/hatirla-ey-denizli/">Kitap sayfasından PDF’yi açabilirsiniz.</a></noscript>
+</main>
+<footer>Hatırla Ey Denizli · Yayına hazırlayan Mustafa Ünal<br><a href="/kitaplar/hatirla-ey-denizli/">Kitap ve güncellemeler</a> · <a href="https://eskidenizli.com/arastirma/">Araştırma dosyaları</a></footer>
+</body>
+</html>
