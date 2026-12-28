@@ -45,6 +45,8 @@ OTHERS = [
 EDEN = [
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "role": "Araştırma kitabı", "soon": False, "cover_url": "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224", "who": [("Yayına hazırlayan", "Mustafa Ünal")],
      "path": "/kitaplar/hatirla-ey-denizli/", "line": "29 bölüm, 713 sayfa. Eski Denizli’nin ortak hafızası ücretsiz dijital kitap."},
+    {"slug": "denizlinin-iz-birakan-sahsiyetleri", "title": "Denizli’nin İz Bırakan Şahsiyetleri", "role": "Araştırma kitabı", "soon": True, "cover_url": "https://eskidenizli.com/img/sahsiyetler-on-20261229.webp", "who": [("Yazar", "Mustafa Ünal")],
+     "path": "/kitaplar/denizlinin-iz-birakan-sahsiyetleri/", "line": "Antik çağdan günümüze bir şehrin insan hafızası; kitap hazırlanıyor."},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "role": "Fotoğraf albümü", "soon": True, "who": [("Derleyen", "Mustafa Ünal")],
      "path": "/kitaplar/eski-denizli-ortak-hafiza/", "line": "Eski Denizli arşivinden 237 fotoğraf ve belgeyle Denizli’nin albümü."},
 ]
@@ -432,8 +434,8 @@ def build_home():
     <video controls playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto;background:#171b1c;border-radius:.4rem" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" aria-label="Hatırla Ey Denizli sesli tanıtım videosu"><source src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video>
     <p style="margin:.65rem 0"><a href="/kitaplar/hatirla-ey-denizli/">Kitabı oku ve indir →</a></p>
   </section>
-  <h3 class="row-title">Kitaplarım <span>8 kitap · <a href="/uslu-anlatilar/">US’lu Anlatılar serisi</a></span></h3>
-  <ol class="shelf kitap-rafi" aria-label="Mustafa Ünal’ın sekiz kitabı">{own_books}</ol>
+  <h3 class="row-title">Kitaplarım <span>{len(SERIES)+len(EDEN)} kitap · <a href="/uslu-anlatilar/">US’lu Anlatılar serisi</a></span></h3>
+  <ol class="shelf kitap-rafi" aria-label="Mustafa Ünal’ın kitapları">{own_books}</ol>
   <h3 class="row-title">Editörlüğünü yaptığım kitaplar</h3>
   <ul class="shelf kitap-rafi" aria-label="Editörlüğünü yaptığım kitaplar">{others}</ul>
   <h3 class="row-title" id="yazilar">Yazı defteri <span>Kitap dışındaki kısa yazılar</span></h3>

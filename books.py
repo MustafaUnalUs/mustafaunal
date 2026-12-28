@@ -85,6 +85,9 @@ BOOKS = [
      "by": "Yayına hazırlayan: Mustafa Ünal", "role": "Eski Denizli · Araştırma kitabı", "external_release": True,
      "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 29 bölüm, 713 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı. Son güncelleme: 27 Aralık 2026 (17 × 24 cm; özgün görsel seçkisi, yeni araştırmalar, önsöz, sonsöz, teşekkür ve dört dizin). İlk basılı baskıya kadar canlı dijital kitap olarak güncellenmeye devam edecektir.",
      "ext": [("Çevrimiçi oku", "/api/kitap-hatirla?v=20261227-713"), ("Kitabın tamamında ara", "/kitaplar/hatirla-ey-denizli/ara/"), ("Web PDF indir (62 MB)", "/api/kitap-hatirla?download=web&v=20261227-713"), ("Tam kalite PDF indir (146 MB)", "/api/kitap-hatirla?download=full&v=20261227-713")]},
+    {"slug": "denizlinin-iz-birakan-sahsiyetleri", "title": "Denizli’nin İz Bırakan Şahsiyetleri", "subtitle": "Antik çağdan günümüze bir şehrin insan hafızası", "author": "Mustafa Ünal",
+     "role": "Eski Denizli · Araştırma kitabı", "soon": True, "status": "Hazırlanıyor",
+     "note": "İlk basılı baskıya kadar canlı dijital kitap olarak geliştirilecek; güncel seçki yeni doğrulanmış isimlerle genişleyecek. Güncel seçki: 259 şahsiyet.", "intro": "Antik çağdan günümüze Denizli’ye iz bırakmış insanların yaşam öyküleri; arşiv fotoğrafları, belgeler, yazılı kaynaklar ve yerel tanıklıklarla. Hatırla Ey Denizli’nin tamamlayıcı eseri.", "sahsiyet_project": True},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli", "subtitle": "Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "by": "Derleyen: Mustafa Ünal", "role": "Eski Denizli · Fotoğraf albümü", "soon": True,
      "status": "Albüm hazırlanıyor", "note": "Ücretsiz dağıtılacak; satılmayacak.",
@@ -164,6 +167,8 @@ def render_blocks(blocks, slug):
 
 
 def covers(b):
+    if b.get("sahsiyet_project"):
+        return '<figure class="bk-covers"><a href="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp"><img src="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp" alt="Ön kapak" width="1085" height="1531"><span>Ön kapak</span></a><a href="https://eskidenizli.com/img/sahsiyetler-arka-20261229.webp"><img src="https://eskidenizli.com/img/sahsiyetler-arka-20261229.webp" alt="Arka kapak" width="1085" height="1531"><span>Arka kapak</span></a><figcaption>Kapakları büyütmek için dokunun.</figcaption></figure>'
     if b.get("external_release"):
         front = "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224"
         back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka-20261227-713.png"
@@ -254,7 +259,7 @@ def build_book(b, layout):
         if b.get("ext"):
             actions += (f'<div class="bk-actions ba-n{len(b["ext"]) - 1}">' + "".join(
                 f'<a class="ba{" ba-main" if i == 0 else ""}" href="{E(u)}" rel="noopener"><span>{E(t)}</span></a>' for i, (t, u) in enumerate(b["ext"])) + "</div>")
-        body_main = ""
+        body_main = '<section aria-label="30 saniyelik sesli tanıtım" style="margin:1.2rem auto;max-width:440px"><h3 style="margin:0 0 .65rem;font-size:1.1rem">30 saniyelik sesli tanıtım</h3><video controls playsinline preload="none" width="1080" height="1920" poster="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp" style="display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#101a20;border-radius:.35rem" aria-label="Denizli’nin İz Bırakan Şahsiyetleri tanıtım videosu"><source src="https://eskidenizli.com/filmler/denizli-sahsiyetleri-tanitim-20261229.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video></section>' if b.get("sahsiyet_project") else ""
     else:
         facts = ""
         ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
