@@ -168,7 +168,7 @@ def render_blocks(blocks, slug):
 
 def covers(b):
     if b.get("sahsiyet_project"):
-        return '<figure class="bk-covers"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231.webp" alt="Ön kapak" width="1085" height="1531"><span>Ön kapak</span></a><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp" alt="Arka kapak" width="1085" height="1531"><span>Arka kapak</span></a><figcaption>Kapakları büyütmek için dokunun.</figcaption></figure>'
+        return '<figure class="bk-covers"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp" alt="Ön kapak" width="1085" height="1531"><span>Ön kapak</span></a><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp" alt="Arka kapak" width="1085" height="1531"><span>Arka kapak</span></a><figcaption>Kapakları büyütmek için dokunun.</figcaption></figure>'
     if b.get("external_release"):
         front = "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224"
         back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka-20261227-713.png"
