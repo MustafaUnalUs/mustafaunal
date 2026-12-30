@@ -45,8 +45,8 @@ OTHERS = [
 EDEN = [
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "role": "Araştırma kitabı", "soon": False, "cover_url": "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224", "who": [("Yayına hazırlayan", "Mustafa Ünal")],
      "path": "/kitaplar/hatirla-ey-denizli/", "line": "29 bölüm, 713 sayfa. Eski Denizli’nin ortak hafızası ücretsiz dijital kitap."},
-    {"slug": "denizlinin-iz-birakan-sahsiyetleri", "title": "Denizli’nin İz Bırakan Şahsiyetleri", "role": "Araştırma kitabı", "soon": True, "cover_url": "https://eskidenizli.com/img/sahsiyetler-on-20261229.webp", "who": [("Yazar", "Mustafa Ünal")],
-     "path": "/kitaplar/denizlinin-iz-birakan-sahsiyetleri/", "line": "Antik çağdan günümüze bir şehrin insan hafızası; kitap hazırlanıyor."},
+    {"slug": "denizlinin-insan-hafizasi", "title": "Denizli’nin İnsan Hafızası", "role": "Araştırma kitabı", "soon": True, "cover_url": "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261230.webp", "who": [("Yazar", "Mustafa Ünal")],
+     "path": "/kitaplar/denizlinin-insan-hafizasi/", "line": "Yapay zekâ çağında son organik Denizlililer · Hazırlanıyor · 1 Ocak 2027"},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "role": "Fotoğraf albümü", "soon": True, "who": [("Derleyen", "Mustafa Ünal")],
      "path": "/kitaplar/eski-denizli-ortak-hafiza/", "line": "Eski Denizli arşivinden 237 fotoğraf ve belgeyle Denizli’nin albümü."},
 ]
@@ -75,6 +75,7 @@ WA_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.
 def layout(path, title, body, desc="", cls=""):
     nav = "".join(f'<a href="{("/" + h) if h.startswith("#") and path != "/" else h}">{t}</a>' for h, t in NAV)
     contact = "".join(f'<a href="{E(c["href"])}">{E(c["label"])}</a>' for c in D["contact"])
+    og_image = "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261230.webp" if path == "/kitaplar/denizlinin-insan-hafizasi/" else f"{ORIGIN}/img/paylas/{og_slug(path) or 'mustafaunal-v2'}.jpg"
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -88,9 +89,8 @@ def layout(path, title, body, desc="", cls=""):
 <meta property="og:site_name" content="Mustafa Ünal">
 <meta property="og:url" content="{ORIGIN}{path}">
 <meta property="og:description" content="{E(desc or D['hero']['text'])}">
-<meta property="og:image" content="{ORIGIN}/img/paylas/{og_slug(path) or 'mustafaunal-v2'}.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="{E(og_image)}">
+{"" if path == "/kitaplar/denizlinin-insan-hafizasi/" else '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}
 <meta name="twitter:card" content="summary_large_image">
 {"" if CANLI else chr(60) + "meta name=" + chr(34) + "robots" + chr(34) + " content=" + chr(34) + "noindex" + chr(34) + ">"}
 <link rel="canonical" href="{ORIGIN}{path}">
