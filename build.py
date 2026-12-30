@@ -72,6 +72,10 @@ WA_URL = "https://wa.me/mustafaunal_tr"
 WA_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.4-1.7-2.9-2.9l1-1-1-2z"/></svg>'
 
 
+
+
+HAFIZA_YILBASI_2027 = '<style>\n.hafiza-yilbasi-2027{box-sizing:border-box;max-width:1220px;width:calc(100% - 2rem);margin:clamp(.75rem,2vw,1.6rem) auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(1rem,3vw,2.6rem);align-items:center;padding:clamp(1rem,2.5vw,2rem);background:#101e24;color:#e9e1ce;border:1px solid #3c5051;border-radius:14px;overflow:hidden;font-family:inherit}\n.hafiza-yilbasi-2027 *{box-sizing:border-box}\n.hafiza-yilbasi-2027 .hy-kicker{font-size:.72rem;letter-spacing:.13em;color:#a4d6c3;margin:0 0 .7rem;font-weight:700}\n.hafiza-yilbasi-2027 h2{font-size:clamp(1.6rem,3.4vw,2.65rem);line-height:1.05;letter-spacing:-.025em;color:#eee6d5;margin:0 0 .6rem}\n.hafiza-yilbasi-2027 p{margin:.58rem 0;color:#e5ddc8;line-height:1.45}\n.hafiza-yilbasi-2027 .hy-date{color:#b8e5d2;font-size:clamp(1.03rem,2vw,1.3rem);font-weight:700}\n.hafiza-yilbasi-2027 .hy-link{display:inline-block;border:1px solid #839b90;color:#e9e1ce;border-radius:5px;padding:.55rem .75rem;margin-top:.65rem;text-decoration:none;font-size:.9rem}\n.hafiza-yilbasi-2027 .hy-link:hover,.hafiza-yilbasi-2027 .hy-link:focus-visible{background:#28433e}\n.hafiza-yilbasi-2027 figure{margin:0;min-width:0}\n.hafiza-yilbasi-2027 video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#081419;border-radius:8px;max-width:100%}\n.hafiza-yilbasi-2027 figcaption{font-size:.73rem;margin:.5rem 0 0;color:#aebdb7}\n@media(max-width:700px){.hafiza-yilbasi-2027{grid-template-columns:1fr;width:calc(100% - 1.1rem);gap:.9rem;padding:1rem}.hafiza-yilbasi-2027 .hy-date{margin:.4rem 0}.hafiza-yilbasi-2027 figure{order:2}}\n</style>\n<section class="hafiza-yilbasi-2027" aria-labelledby="hafiza-yilbasi-baslik" id="hafiza-yilbasi">\n<div><p class="hy-kicker">2027 · YENİ YIL / YENİ KİTAP</p>\n<h2 id="hafiza-yilbasi-baslik">Denizli’nin İnsan Hafızası</h2>\n<p>Yapay zekâ çağında son organik Denizlililer.</p>\n<p class="hy-date">Kitabın yayın tarihi: <time datetime="2027-01-01">1 Ocak 2027</time></p>\n<p>Mustafa Ünal · Canlı dijital kitap</p>\n<a class="hy-link" href="/kitaplar/denizlinin-insan-hafizasi/">Kapakları ve kitabı tanıyın →</a></div>\n<figure><video controls playsinline preload="none" width="1920" height="1080" poster="/filmler/insan-kalmak-yatay-20261230.webp" aria-label="İnsan Kalmak: Denizli’nin İnsan Hafızası, 90 saniyelik sesli tanıtım filmi"><source src="/filmler/insan-kalmak-yatay-20261230.mp4" type="video/mp4">Tarayıcınız videoyu oynatamıyor. <a href="/filmler/insan-kalmak-yatay-20261230.mp4">Filmi açın.</a></video><figcaption>İnsan Kalmak · 90 saniye · Tanıtım filmi: 30 Aralık 2026</figcaption></figure>\n</section>'
+
 def layout(path, title, body, desc="", cls=""):
     nav = "".join(f'<a href="{("/" + h) if h.startswith("#") and path != "/" else h}">{t}</a>' for h, t in NAV)
     contact = "".join(f'<a href="{E(c["href"])}">{E(c["label"])}</a>' for c in D["contact"])
@@ -118,6 +122,7 @@ def layout(path, title, body, desc="", cls=""):
   <details class="menu"><summary>Salonlar</summary><nav aria-label="Ana menü">{nav}</nav></details>
 </header>
 <main id="icerik">
+{HAFIZA_YILBASI_2027 if path == "/" else ""}
 {body}
 {books.share_bar()}
 </main>
