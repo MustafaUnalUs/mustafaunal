@@ -45,7 +45,7 @@ OTHERS = [
 EDEN = [
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "role": "Araştırma kitabı", "soon": False, "cover_url": "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224", "who": [("Yayına hazırlayan", "Mustafa Ünal")],
      "path": "/kitaplar/hatirla-ey-denizli/", "line": "29 bölüm, 713 sayfa. Eski Denizli’nin ortak hafızası ücretsiz dijital kitap."},
-    {"slug": "denizlinin-insan-hafizasi", "title": "Denizli’nin İnsan Hafızası", "role": "Araştırma kitabı", "soon": True, "cover_url": "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp", "who": [("Yazar", "Mustafa Ünal")],
+    {"slug": "denizlinin-insan-hafizasi", "title": "Denizli’nin İnsan Hafızası", "role": "Araştırma kitabı", "soon": True, "cover_url": "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp", "who": [("Yazar", "Mustafa Ünal")],
      "path": "/kitaplar/denizlinin-insan-hafizasi/", "line": "Yapay zekâ çağında son organik Denizlililer · Hazırlanıyor · 1 Ocak 2027"},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "role": "Fotoğraf albümü", "soon": True, "who": [("Derleyen", "Mustafa Ünal")],
      "path": "/kitaplar/eski-denizli-ortak-hafiza/", "line": "Eski Denizli arşivinden 237 fotoğraf ve belgeyle Denizli’nin albümü."},
@@ -79,7 +79,7 @@ HAFIZA_YILBASI_2027 = '<style>\n.hafiza-yilbasi-2027{box-sizing:border-box;max-w
 def layout(path, title, body, desc="", cls=""):
     nav = "".join(f'<a href="{("/" + h) if h.startswith("#") and path != "/" else h}">{t}</a>' for h, t in NAV)
     contact = "".join(f'<a href="{E(c["href"])}">{E(c["label"])}</a>' for c in D["contact"])
-    og_image = "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp" if path == "/kitaplar/denizlinin-insan-hafizasi/" else f"{ORIGIN}/img/paylas/{og_slug(path) or 'mustafaunal-v2'}.jpg"
+    og_image = "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp" if path == "/kitaplar/denizlinin-insan-hafizasi/" else f"{ORIGIN}/img/paylas/{og_slug(path) or 'mustafaunal-v2'}.jpg"
     return f"""<!doctype html>
 <html lang="tr">
 <head>
