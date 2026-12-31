@@ -86,8 +86,8 @@ BOOKS = [
      "intro": "Denizli’nin değişen sokakları, kaybolan yapıları, okulları, fabrikaları ve mahalleleri. Fotoğraflar, belgeler ve araştırmalar 29 bölüm, 713 sayfada bir araya getirildi. İlk dijital sürüm 24 Aralık 2026 tarihinde ücretsiz yayımlandı. Son güncelleme: 27 Aralık 2026 (17 × 24 cm; özgün görsel seçkisi, yeni araştırmalar, önsöz, sonsöz, teşekkür ve dört dizin). İlk basılı baskıya kadar canlı dijital kitap olarak güncellenmeye devam edecektir.",
      "ext": [("Çevrimiçi oku", "/api/kitap-hatirla?v=20261227-713"), ("Kitabın tamamında ara", "/kitaplar/hatirla-ey-denizli/ara/"), ("Web PDF indir (62 MB)", "/api/kitap-hatirla?download=web&v=20261227-713"), ("Tam kalite PDF indir (146 MB)", "/api/kitap-hatirla?download=full&v=20261227-713")]},
     {"slug": "denizlinin-insan-hafizasi", "title": "Denizli’nin İnsan Hafızası", "subtitle": "Yapay zekâ çağında son organik Denizlililer", "author": "Mustafa Ünal",
-     "role": "Eski Denizli · Araştırma kitabı", "soon": True, "status": "Hazırlanıyor",
-     "note": "Dijital yayın: 1 Ocak 2027.", "intro": "Antik çağdan günümüze Denizli’ye iz bırakmış insanların yaşam öyküleri; arşiv fotoğrafları, belgeler, yazılı kaynaklar ve yerel tanıklıklarla. Hatırla Ey Denizli’nin tamamlayıcı eseri.", "sahsiyet_project": True},
+     "role": "Eski Denizli · Araştırma kitabı", "external_release": True, "soon": False, "status": "Yayında",
+     "note": "Dijital yayın: 1 Ocak 2027. 368 kişi, 333 sayfa.", "intro": "Antik çağdan günümüze Denizli’ye iz bırakmış insanların yaşam öyküleri; arşiv fotoğrafları, belgeler, yazılı kaynaklar ve yerel tanıklıklarla. Hatırla Ey Denizli’nin tamamlayıcı eseri.", "sahsiyet_project": True},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli", "subtitle": "Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "by": "Derleyen: Mustafa Ünal", "role": "Eski Denizli · Fotoğraf albümü", "soon": True,
      "status": "Albüm hazırlanıyor", "note": "Ücretsiz dağıtılacak; satılmayacak.",
@@ -168,7 +168,7 @@ def render_blocks(blocks, slug):
 
 def covers(b):
     if b.get("sahsiyet_project"):
-        return '<figure class="bk-covers"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp" alt="Ön kapak" width="1085" height="1531"><span>Ön kapak</span></a><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231-v4.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231-v4.webp" alt="Arka kapak" width="1085" height="1531"><span>Arka kapak</span></a><figcaption>Kapakları büyütmek için dokunun.</figcaption></figure>'
+        return '<figure class="bk-covers"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20270101-368.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20270101-368.webp" alt="Ön kapak" width="1085" height="1531"><span>Ön kapak</span></a><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20270101-368.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20270101-368.webp" alt="Arka kapak" width="1085" height="1531"><span>Arka kapak</span></a><figcaption>Kapakları büyütmek için dokunun.</figcaption></figure>'
     if b.get("external_release"):
         front = "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224"
         back = "https://eskidenizli.com/img/hatirla-ey-denizli-arka-20261227-713.png"
@@ -248,7 +248,11 @@ def build_book(b, layout):
     by = E(b["by"]) if b.get("by") else E(b["author"]) + (f" · Editör: {E(b['editor'])}" if b.get("editor") else "")
     kicker = f"US’lu Anlatılar · {b['seri']}" if b.get("seri") else b.get("role", "")
     sub = f'<p class="bk-sub">{E(b["subtitle"])}</p>' if b.get("subtitle") else ""
-    if b.get("external_release"):
+    if b.get("sahsiyet_project"):
+        facts = '<p class="bk-status" style="color:#237a42"><b>YAYINDA</b> · 368 kişi · 333 sayfa · Ücretsiz · 1 Ocak 2027</p>'
+        actions = '<div class="bk-actions ba-n2"><a class="ba ba-main" href="/api/kitap-insan-hafizasi?v=20270101-368"><span>Çevrimiçi oku</span></a><a class="ba" href="/api/kitap-insan-hafizasi?download=web&amp;v=20270101-368"><span>Web PDF indir</span></a><a class="ba" href="/api/kitap-insan-hafizasi?download=full&amp;v=20270101-368"><span>Tam kalite PDF indir</span></a></div>'
+        body_main = '<section class="bk-panel" style="max-width:48rem;margin:2rem auto"><h2>Canlı dijital kitap</h2><p>İlk basılı baskıya kadar doğrulanmış yeni isimlerle güncellenmeye devam edecektir. 1 Ocak 2027 tarihli ilk dijital sürüm: 368 kişi, 333 sayfa.</p></section>'
+    elif b.get("external_release"):
         facts = '<p class="bk-status" style="color:#237a42"><b>YAYINDA</b> · 29 bölüm · 713 sayfa · 17 × 24 cm · Ücretsiz</p>'
         actions = '<div class="bk-actions ba-n2">' + "".join(
             f'<a class="ba{" ba-main" if i == 0 else ""}" href="{E(u)}" rel="noopener"><span>{E(label)}</span></a>' for i,(label,u) in enumerate(b["ext"])) + '</div>'
